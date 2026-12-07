@@ -1,10 +1,11 @@
 # Pesos del modelo de Kaggle
 
-Esta carpeta está reservada para los pesos de la versión que genera la predicción final del equipo. El formato y el nombre del archivo los define quien entrena el modelo.
+El archivo `modelo.pt` (401,23 MB) corresponde a la corrida de E39 y E42 con modelos base compartidos. Contiene las redes, los refinadores, los árboles, los parámetros de normalización y el código de inferencia. Los checkpoints contienen tensores del modelo. El paquete se carga con `torch.load(..., weights_only=True)`.
 
-1. Exportar los pesos sin el estado del optimizador. Conservar los parámetros de normalización y el orden de canales que necesita la inferencia.
-2. Guardar los pesos aquí. Si exceden 100 MB, enlazar la descarga pública en este archivo y en el README principal, e indicar el nombre y la ubicación local esperados.
-3. Incluir en `train/submission_notebook.ipynb` el entrenamiento que reproduce el CSV enviado a Kaggle, con los mismos pesos, semillas, rutas relativas y salidas guardadas.
-4. Verificar una misma entrada con el notebook y con el producto. Las predicciones deben coincidir al usar el mismo preprocesamiento y las mismas unidades.
+Guarda la descarga como `models/modelo.pt` en tu copia local. Git ignora ese archivo. Puedes comprobar que corresponde a la corrida documentada comparando el SHA-256:
 
-**Estado** · Pendiente de entrega por el responsable del modelo.
+```text
+98cb5b55d29ae2c4b56860f0a00b0e951750d66d61163457d587a3f4667ca108
+```
+
+El [notebook ejecutado](../train/submission_notebook.ipynb) muestra el entrenamiento y la generación de `submission.csv` con el mismo ensamble.

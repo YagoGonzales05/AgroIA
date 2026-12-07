@@ -18,7 +18,7 @@ Proyecto de la Hackathon IA PUCP 2026. El objetivo es que un agricultor de Ánca
 | `app/gfs_forecast.py` | Descarga de GFS actual desde Open-Meteo, con caché para reutilizar consultas. |
 | `app/ejemplo_producto.py` | Ejemplo oficial que genera un mapa de temperatura mínima y heladas mediante interpolación y corrección por altura. |
 | `models/` | Pesos del modelo que generó el envío final a Kaggle. Ver [instrucciones de los pesos](models/README.md). |
-| `train/submission_notebook.ipynb` | Ruta reservada para el notebook final. El archivo que ya viene con la plantilla es `train/starter_notebook.ipynb`. |
+| `train/submission_notebook.ipynb` | Entrenamiento ejecutado de E39 y E42 con pesos compartidos. |
 | `data/` | Archivos oficiales descargados en el equipo local. Ver [datos de Kaggle](data/README.md). |
 | `REPORTE_PRODUCTO.md` | [Reporte del producto](REPORTE_PRODUCTO.md) con las seis preguntas de la plantilla. |
 
@@ -39,9 +39,16 @@ Descarga el ZIP desde la pestaña [Data de la competencia en Kaggle](https://www
 
 En macOS o Linux, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/python` en los otros dos comandos. El ejemplo consulta el GFS y guarda el mapa en `app/salidas/alerta_heladas.png`. Para ejecutar también el notebook inicial, instala las dependencias de la plantilla con `python -m pip install -r requirements.txt` dentro del entorno activado.
 
+## Reproducir el entrenamiento en Kaggle
+
+1. Importa [el notebook de entrenamiento](train/submission_notebook.ipynb) en Kaggle.
+2. Adjunta los datos oficiales de **Hackathon IA PUCP 2026** y selecciona **GPU T4 ×2**.
+3. Ejecuta **Save & Run All**. En **Output** aparecen `submission.csv` y `modelo.pt`. El entrenamiento usa las **2 935 horas oficiales**, semillas fijadas en el código y cuatro bloques temporales para ajustar las combinaciones. La ejecución guardada tomó aproximadamente **10 h 58 min**.
+
+El notebook detecta la carpeta oficial en Kaggle. También admite indicar la carpeta que contiene los cuatro archivos oficiales mediante `AGROPACHA_DATA_DIR`. Consulta el formato y el destino local del modelo en [la guía de pesos](models/README.md).
+
 ## Integración para la entrega final
 
-- **Modelo.** Colocar en `train/submission_notebook.ipynb` el notebook que, ejecutado de principio a fin en Kaggle o Colab, entrena con los datos oficiales y genera el `submission.csv` final. Fijar semillas, usar rutas relativas, validar con un corte temporal y guardar las salidas.
 - **Producto.** Cargar desde la aplicación los mismos pesos y aplicar el preprocesamiento del notebook a los datos actuales de GFS. La descarga de Open-Meteo se usa solo en el producto. Reutilizar la caché y actualizarla cada 1 a 6 horas.
 - **Instalación.** Actualizar `requirements.txt` con las versiones usadas, añadir el comando real para iniciar la aplicación y probarlo desde una copia limpia. Configurar mediante variables de entorno cualquier clave que necesite el producto.
 - **Presentación.** Completar el reporte con los resultados medidos, añadir los integrantes y enlazar el pitch de hasta cinco minutos.

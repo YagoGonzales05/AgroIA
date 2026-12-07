@@ -21,3 +21,5 @@ kaggle.json
 
 # Pesos finales en formato NumPy, si el equipo elige ese formato
 !models/*.npz
+/models/modelo.pt
+/models/modelo.partial

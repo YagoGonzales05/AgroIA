@@ -1,44 +1,56 @@
 # Reporte del producto · AgroIA
 
-**Hackathon IA PUCP 2026** · Versión de trabajo para integrar el modelo y el frontend.
+- **Integrantes** · Braulio Valdivia, Yago Gonzales y Boris Solano
+- **Producto** · AgroPacha, pronóstico regional para agricultura, montaña, turismo y gestión municipal en la Cordillera Blanca y su entorno en Áncash. Ejecución local en integración. Instrucciones en el [README](README.md).
+- **Video pitch** · Enlace pendiente
 
-| Ficha | Estado |
-|---|---|
-| Integrantes | Pendiente de completar |
-| Producto | En integración. El [README](README.md) incluye la ejecución del ejemplo oficial. |
-| Video pitch | Pendiente de grabación y enlace |
+---
 
 ## 1. ¿Qué modelo o arquitectura usaron?
 
-El modelo final está en desarrollo. Cuando se seleccione el envío de Kaggle, el responsable del entrenamiento completará esta ficha con los datos de esa misma ejecución.
+**¿Qué modelo usamos y qué datos recibe?** La versión candidata combina E39 y E42 al 50/50. Ambas ramas comparten los modelos base de E36 y E37. E39 usa las predicciones originales de E36 y su refinador. E42 incorpora un especialista de humedad y temperatura que considera la sombra del terreno y usa su propio refinador. La entrada incluye nueve horas de GFS alrededor de la hora objetivo, medias de 24, 72 y 168 horas, la anomalía respecto a la media de 72 horas y variables derivadas de la elevación. El ensamble transforma la grilla GFS de 17 × 13 en campos de humedad relativa, temperatura y viento sobre la grilla WRF de 70 × 35.
 
-| Dato de la ejecución final | Resultado |
+**¿Cómo entrenamos y validamos?** Las redes usan pérdidas basadas en el RMSE normalizado por variable. Según la familia, añaden términos para la rapidez del viento, el punto de rocío o los límites físicos de humedad. Validamos por fechas en cuatro bloques de diez días que empiezan el 15 de marzo, abril, mayo y junio de 2024. Para ajustar los modelos de cada bloque usamos campos WRF de fechas anteriores. En la corrida final se usan las 2 935 horas oficiales.
+
+| Dato | Resultado |
 |---|---|
-| Arquitectura, entradas y preprocesamiento | Pendiente |
-| Función de pérdida y fechas del corte de validación | Pendiente |
-| Número de parámetros y tamaño de los pesos | Pendiente |
-| Score público de Kaggle de la versión seleccionada | Pendiente |
-| Score de validación local | Pendiente |
-| Tiempo de inferencia para 24 horas y hardware utilizado | Pendiente |
+| Arquitectura | **E36** combina ResUNet, CNN dilatadas multiescala, U-Net con atención, CNN temporales, un operador neuronal de Fourier (FNO), redes para humedad y temperatura y para viento, corrección estadística MOS y árboles LightGBM. **E37** incluye esas familias y añade U-Net con bloques ConvNeXt. **E39 y E42** comparten esas predicciones base y aplican refinadores propios. E42 añade el especialista de sombra. |
+| Parámetros / tamaño de los pesos | La versión compartida configura **23 redes en E36 y 37 en E37**, más el especialista de sombra y dos refinadores. El total de parámetros y el tamaño del modelo quedan pendientes de medir en el archivo elegido. |
+| Score en el leaderboard público | **0.51177** para la mezcla histórica 50/50 de corridas independientes. El puntaje público de la corrida entregada con pesos compartidos está pendiente de registrar. |
+| Score en la validación local | Pendiente de medir para la mezcla final. Los cuatro bloques temporales permiten evaluar los modelos y ajustar las combinaciones. |
+| Tiempo de inferencia para 24 horas y hardware | Pendiente de medir en el producto integrado. El notebook candidato entrena con dos GPU T4 en Kaggle. |
 
 ## 2. ¿Para quién es y qué problema le resuelve?
 
-El usuario previsto es un agricultor de la Cordillera Blanca. Un valle y una ladera pueden quedar dentro de la misma celda del pronóstico global. Al planificar una jornada fría, el agricultor necesita saber qué temperatura se espera cerca de su terreno y durante qué horas conviene vigilar sus cultivos.
+**¿Quién lo usa y qué le cuesta decidir hoy?** AgroPacha está dirigido a agricultores, cooperativas, andinistas, visitantes y equipos municipales de la Cordillera Blanca y su entorno en Áncash. El Callejón de Huaylas es el valle del río Santa entre la Cordillera Blanca y la Negra y representa uno de los entornos de uso agrícola. La aplicación ofrece pronóstico regional en las celdas cubiertas por la grilla del reto. [Sistema de Información Ambiental Regional de Áncash](https://siar.minam.gob.pe/ancash/mapas/?nid=293710)
+
+**¿Qué cambia en la decisión con AgroPacha?** Cada usuario consulta las mismas predicciones horarias de acuerdo con su actividad.
+
+| Usuario | Decisión que apoya AgroPacha |
+|---|---|
+| Agricultores y cooperativas | Elegir qué parcela vigilar primero y en qué franja ante una helada. La web muestra la mínima, el inicio y fin del episodio y su duración según el umbral elegido. |
+| Andinistas y guías | Comparar dos horas de salida para una ruta y ver qué temperatura y viento se esperan al pasar por cada punto. Pueden escoger un recorrido del atlas o importar un GPX. |
+| Visitantes y operadores turísticos | Elegir entre franjas diurnas de dos, tres o cuatro horas para visitar un atractivo, como la laguna Parón o la laguna 69. El planificador ordena las opciones por menor viento máximo y, en caso de empate, mayor temperatura mínima. |
+| Municipalidades | Priorizar los distritos que requieren seguimiento. La vista territorial muestra, entre las celdas cubiertas con datos, el mayor porcentaje bajo 0 °C, la hora del pico y la mínima del periodo. El resultado se puede descargar en CSV. |
 
 ## 3. ¿Cuál es la propuesta de valor del producto?
 
-La propuesta es llevar la temperatura, la humedad y el viento a una escala regional de 3 km y facilitar su consulta por zona y hora. La pregunta práctica es «¿cuándo se espera la temperatura más baja cerca de mi parcela?».
+**¿Qué gana el usuario?** AgroPacha convierte un pronóstico regional de **3 km** en decisiones por hora y lugar para una parcela, un sendero, un atractivo o un distrito. En agricultura, **Mi Parcela** compara papa, trigo, maíz y quinua Pasankalla según el porcentaje de lecturas dentro del rango térmico de cada cultivo durante hasta **72 horas** de pronóstico.
 
 ## 4. ¿Por qué el producto es diferente a algo usual?
 
-La diferencia propuesta es combinar el detalle espacial del reto con una decisión agrícola concreta. Por ejemplo, consultar la mínima esperada de madrugada en la celda que contiene el terreno ayuda a decidir cuándo revisarlo. La precisión alcanzada se documentará al validar el modelo final.
+**¿Qué lo distingue de una app de clima?** AgroPacha toma un pronóstico de unos **27 km** y lo lleva a **3 km** incorporando el relieve de la Cordillera Blanca. La vista de la parcela reúne selección por mapa o coordenadas, fondo satelital o de relieve y consulta de temperatura, humedad, viento y elevación en el punto elegido.
 
-## 5. ¿Cómo usa el producto la salida del modelo?
+**¿Por qué le serviría al usuario volver a usarlo?** La web conserva sus parcelas, el cultivo y el umbral en el navegador. Un guía puede volver a comparar salidas para su recorrido y un municipio puede exportar un reporte con el periodo, la cobertura y el modelo que generó el pronóstico. El planificador reúne tarjetas diarias, tablas por hora y una rosa de vientos.
 
-El flujo previsto comienza con el GFS actual de Open-Meteo. El producto aplicará el preprocesamiento del notebook y cargará los mismos pesos del envío final de Kaggle. La salida esperada para cada hora es una grilla de 70 × 35 celdas con humedad relativa, temperatura y dos componentes del viento. Para mostrar la temperatura en °C se restan 273,15 a la salida en kelvin. Queda pendiente conectar estas salidas a la interfaz y registrar qué consulta puede reproducir el jurado.
+## 5. ¿Cómo usa el producto la salida de su modelo?
+
+**¿Cómo llega el pronóstico desde GFS hasta cada vista?** El flujo final usa GFS de Open-Meteo con caché, prepara las ventanas temporales y el relieve como en el notebook y carga los pesos de la submission elegida. Cada grilla horaria devuelve humedad, temperatura y viento U y V. La web usa la serie por celda para detectar frío en parcelas, toma muestras a lo largo de rutas según la hora de paso, compara franjas para visitas y agrupa las celdas por distrito. El atlas permite consultar el relieve y explorar el viento. La versión actual ofrece pronósticos de demostración y una conexión en vivo con el modelo inicial. La integración de los pesos finales está pendiente.
+
+**¿Qué herramientas complementan el pronóstico?** Pachamama explica el pronóstico seleccionado en español y quechua de Áncash–Huailas, con voz cuando el servicio está disponible. Analytics compara GFS interpolado, predicciones de experimentos anteriores y WRF en los cortes históricos de mayo y junio de 2024, con filtros de zona y elevación. Cooperativa presenta un balance histórico de heladas con descarga de la base que usa el informe de Power BI.
 
 ## 6. Limitaciones y próximos pasos
 
-Cada valor representa una celda de unos 3 km. Dentro de ella puede haber diferencias de altitud y exposición, por lo que la temperatura estimada puede diferir de la medida en un cultivo concreto. La cobertura se limita al dominio de la competencia y la actualización depende de la disponibilidad del GFS.
+**¿Dónde puede ser menos confiable?** Una celda de 3 km puede abarcar terrenos con distinta altitud y exposición y suavizar extremos de temperatura o viento en una quebrada o un paso de montaña. La cobertura se limita a las celdas del dominio regional y la actualización depende de GFS. El comparador de cultivos mide afinidad térmica durante el periodo disponible. Evaluar la aptitud de una parcela para sembrar también requiere información de suelo, agua, campaña y manejo.
 
-El siguiente paso es probar una misma entrada con el notebook y con la aplicación, comprobar que ambos producen la misma salida y verificar la ubicación y la hora de Lima que muestra el frontend. Después se podrá documentar en qué zonas u horas se observaron los mayores errores.
+**¿Qué falta y qué haríamos con más tiempo?** Antes de entregar, probaremos que notebook y producto devuelvan el mismo pronóstico con una entrada común y mediremos el tiempo de inferencia para 24 horas. Con más tiempo, contrastaríamos las alertas con sensores de parcelas para medir aciertos y falsas alarmas por elevación, hora y cultivo. Esos resultados ayudarían a comunicar la incertidumbre y ajustar los umbrales de vigilancia.

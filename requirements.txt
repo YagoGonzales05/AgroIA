@@ -1,6 +1,13 @@
+# Datos, gráficas y descarga de GFS
 numpy>=1.24
 pandas>=2.0
 matplotlib>=3.7
 requests>=2.31
-torch>=2.1
+
+# Entrenamiento e inferencia del ensamble
+torch>=2.6
+scipy>=1.14.1
+lightgbm>=4.6.0
+
+# Ejecución local de notebooks
 jupyter>=1.0
