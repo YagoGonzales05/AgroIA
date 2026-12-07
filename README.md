@@ -47,6 +47,8 @@ En macOS o Linux, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/p
 
 El notebook detecta la carpeta oficial en Kaggle. También admite indicar la carpeta que contiene los cuatro archivos oficiales mediante `AGROPACHA_DATA_DIR`. Consulta el formato y el destino local del modelo en [la guía de pesos](models/README.md).
 
+Los pesos de esta corrida están disponibles para cualquier persona con el enlace. Guarda el archivo descargado como `models/modelo.pt`. [Descargar modelo.pt de Google Drive (401,23 MB)](https://drive.google.com/file/d/1Oa-JgwITadUToMymCf5voXQYFVRflGz0/view?usp=sharing)
+
 ## Integración para la entrega final
 
 - **Producto.** Cargar desde la aplicación los mismos pesos y aplicar el preprocesamiento del notebook a los datos actuales de GFS. La descarga de Open-Meteo se usa solo en el producto. Reutilizar la caché y actualizarla cada 1 a 6 horas.
