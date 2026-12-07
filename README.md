@@ -6,7 +6,7 @@ Proyecto de la Hackathon IA PUCP 2026. El objetivo es que un agricultor de Ánca
 
 | Ficha del equipo | Estado |
 |---|---|
-| Integrantes | Pendiente de completar por el equipo |
+| Integrantes | Braulio Valdivia, Yago Gonzales, Boris Solano |
 | Video pitch | Pendiente de grabación y enlace |
 | Ejecución del producto final | Pendiente del comando de arranque del frontend y de la conexión al modelo |
 
