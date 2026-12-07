@@ -1,8 +1,10 @@
-# models/
+# Pesos del modelo de Kaggle
 
-Aquí van los **pesos de tu modelo final**: los mismos que generaron tu submission de Kaggle y que carga tu producto.
+Esta carpeta está reservada para los pesos de la versión que genera la predicción final del equipo. El formato y el nombre del archivo los define quien entrena el modelo.
 
-- Guarda solo los pesos, sin el estado del optimizador. Por ejemplo, en PyTorch: `torch.save(model.state_dict(), "models/modelo.pt")`.
-- Si aun así pasan de **100 MB** (el límite de GitHub), súbelos a Google Drive o Hugging Face, con acceso para cualquiera con el link, y pon el link en el README principal y aquí.
+1. Exportar los pesos sin el estado del optimizador. Conservar los parámetros de normalización y el orden de canales que necesita la inferencia.
+2. Guardar los pesos aquí. Si exceden 100 MB, enlazar la descarga pública en este archivo y en el README principal, e indicar el nombre y la ubicación local esperados.
+3. Incluir en `train/submission_notebook.ipynb` el entrenamiento que reproduce el CSV enviado a Kaggle, con los mismos pesos, semillas, rutas relativas y salidas guardadas.
+4. Verificar una misma entrada con el notebook y con el producto. Las predicciones deben coincidir al usar el mismo preprocesamiento y las mismas unidades.
 
-Link a los pesos (solo si no están en esta carpeta): [pegar link]
+**Estado** · Pendiente de entrega por el responsable del modelo.
