@@ -37,7 +37,7 @@ Descarga el ZIP desde la pestaña [Data de la competencia en Kaggle](https://www
 .\.venv\Scripts\python.exe app/ejemplo_producto.py
 ```
 
-En macOS o Linux, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/python` en los otros dos comandos. El ejemplo consulta el GFS y guarda el mapa en `app/salidas/alerta_heladas.png`. Para ejecutar también el notebook inicial, instala las dependencias de la plantilla con `python -m pip install -r requirements.txt` dentro del entorno activado.
+En macOS o Linux, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/python` en los otros dos comandos. El ejemplo consulta el GFS y guarda el mapa en `app/salidas/alerta_heladas.png`.
 
 ## Reproducir el entrenamiento en Kaggle
 
