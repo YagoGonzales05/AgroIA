@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explorador agroclimático de la Cordillera Blanca, Áncash.">
+  <meta name="theme-color" content="#081215">
+  <title>AgroPacha · El clima de los Andes</title>
+  <link rel="icon" type="image/webp" href="assets/pacha-mark.webp">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="platform.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="daily-weather.css">
+  <link rel="stylesheet" href="wind-atlas.css">
+  <link rel="stylesheet" href="parcel-atlas.css">
+  <link rel="stylesheet" href="crop-bars.css">
+  <link rel="stylesheet" href="views.css">
+  <link rel="stylesheet" href="model-feature.css">
+  <link rel="stylesheet" href="workspace-colors.css">
+  <link rel="stylesheet" href="validation-report.css">
+  <link rel="stylesheet" href="cooperativa.css">
+  <script type="module" src="language.js"></script>
+  <script type="module" src="cooperativa.js"></script>
+  <link rel="stylesheet" href="pachamama.css">
+  <link rel="stylesheet" href="territory-tools.css">
+  <script defer src="views.js"></script>
+  <script defer src="intro.js"></script>
+  <script type="module" src="explorer.js"></script>
+</head>
+<body>
+  <div class="intro" id="quina-intro" hidden aria-hidden="true">
+    <div class="intro-landscape"></div>
+    <canvas></canvas>
+  </div>
+  <div id="site">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="AgroPacha, inicio"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Agro<span class="brand-ai">Pacha</span></span></a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="section-menu"><span class="menu-lines" aria-hidden="true"></span>Secciones</button>
+      <nav aria-label="Principal" id="section-menu">
+        <a href="#inicio" aria-current="page">Inicio</a>
+        <a href="#planner">Pronóstico</a>
+        <a href="#explorador">Atlas</a>
+        <a href="#heladas">Heladas</a>
+        <a href="#parcela">Mi parcela</a>
+        <a href="#analytics">Análisis</a>
+        <a href="#cooperativa">Cooperativa</a>
+      </nav>
+      <div class="header-tools"><select id="site-language" aria-label="Idioma de la página"><option value="es" lang="es">Español</option><option value="qu">Quechua de Áncash</option></select></div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="inicio" data-view="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="location-icon" aria-hidden="true"></span> Cordillera Blanca &nbsp;/&nbsp; Perú</p>
+          <h1 id="hero-title" tabindex="-1">El clima de <br>los Andes,<br><em>valle por valle.</em></h1>
+          <p class="hero-summary">Elige una comunidad, sigue el viento en las laderas y consulta qué cultivos encajan con la temperatura de tu parcela.</p>
+          <div class="hero-actions"><a class="primary-button" href="#planner">Ver el pronóstico <span aria-hidden="true">↗</span></a><a class="hero-link" href="#parcela">Elegir mi parcela <span aria-hidden="true">→</span></a></div>
+        </div>
+        <figure class="terrain-plate">
+          <div class="plate-heading"><span>Relieve de Áncash</span><a href="#modelo" aria-label="Conocer el modelo de relieve">Ver modelo ↗</a></div>
+          <div class="plate-view"><img src="assets/cordillera-model.webp" width="1051" height="837" fetchpriority="high" alt="Modelo tridimensional de las crestas y valles de Áncash, con curvas de nivel"></div>
+          <figcaption><span class="contour-key" aria-hidden="true"></span> Curvas de nivel cada 250 m</figcaption>
+        </figure>
+        <div class="home-tools" aria-label="Herramientas agrícolas">
+          <a class="home-tool" href="#planner"><span class="tool-art calendar-art" aria-hidden="true"></span><span><small>Pronóstico por día · <span id="site-source">Cargando…</span></small><strong id="home-weather">Calendario agrícola</strong></span><b aria-hidden="true">↗</b></a>
+          <a class="home-tool" href="#explorador" data-open-layer="wind"><span class="tool-art wind-art" aria-hidden="true"></span><span><small>Atlas del viento</small><strong id="home-wind">Explorar el relieve</strong></span><b aria-hidden="true">↗</b></a>
+          <a class="home-tool" href="#parcela"><span class="tool-art parcel-art" aria-hidden="true"></span><span><small>Mi parcela</small><strong>Comparar cultivos</strong></span><b aria-hidden="true">↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell explorer" id="explorador" data-view="explorador" hidden aria-labelledby="explorer-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">AGROPACHA · ATLAS</p><h2 id="explorer-title">Atlas del tiempo.</h2><button type="button" class="territory-jump" data-territory="mountain">Consultar una ruta ↓</button>
+        </div>
+        <div class="control-row"><div class="community-controls"><label class="place-select"><span>Comunidad</span><span class="select-control"><select id="community" aria-label="Comunidad"></select></span></label><form id="community-search-form"><label for="community-search">Buscar comunidad</label><div class="control-row"><input id="community-search" type="search" size="16" placeholder="Ej. Carhuaz" list="community-names"><button class="quiet-button" type="submit">Buscar</button></div><datalist id="community-names"></datalist></form></div><button type="button" class="quiet-button" id="locate">Usar mi ubicación</button></div>
+      </div>
+      <p id="location-status" role="status" class="forecast-status" hidden></p>
+      <p id="forecast-status" class="forecast-status" role="status" hidden></p>
+      <div class="dashboard" id="dashboard" aria-busy="true">
+        <section class="panel map-panel" aria-label="Mapa meteorológico">
+          <div class="map-instrument-title"><strong>Mapa regional</strong><span>Cordillera Blanca · Perú</span></div>
+          <div class="map-workspace">
+          <div class="map-toolbar" role="group" aria-label="Variable del mapa">
+            <button type="button" data-layer="temperature" aria-pressed="true"><span class="layer-icon">☀</span>Temperatura</button>
+            <button type="button" data-layer="humidity" aria-pressed="false"><span class="layer-icon">◈</span>Humedad</button>
+            <button type="button" data-layer="wind" aria-pressed="false"><span class="layer-icon">≋</span>Viento</button>
+            <button type="button" data-layer="direction" aria-pressed="false"><span class="layer-icon">↗</span>Dirección</button>
+            <button type="button" data-layer="cold" aria-pressed="false"><span class="layer-icon">❄</span>Umbral</button>
+            <button type="button" data-layer="terrain" aria-pressed="false"><span class="layer-icon">⌁</span>Elevación</button>
+          </div>
+          <div class="map-view" id="map-view">
+            <canvas id="weather-map" aria-hidden="true"></canvas>
+            <canvas id="wind-flow" aria-hidden="true"></canvas>
+            <div class="map-markers" id="map-markers" role="group" aria-label="Comunidades en el mapa"></div>
+            <div class="map-perspective" role="group" aria-label="Vista del atlas">
+              <button id="map-flat" type="button" aria-pressed="true">Plano</button>
+              <button id="map-3d" type="button" aria-pressed="false">Relieve 3D</button>
+              <button id="map-globe" type="button" aria-pressed="false">Globo</button>
+            </div>
+            <div class="compass" aria-hidden="true"><span>N</span><b></b></div>
+            <div class="map-controls" role="group" aria-label="Zoom del mapa">
+              <button id="zoom-in" type="button" aria-label="Acercar mapa">+</button><button id="zoom-out" type="button" aria-label="Alejar mapa">−</button><button id="map-rotate" type="button" aria-label="Rotar mapa 30 grados">↻</button><button id="zoom-reset" type="button" aria-label="Centrar mapa">⌖</button>
+              <button type="button" id="map-full" aria-pressed="false" aria-label="Ampliar explorador">⛶</button>
+            </div>
+            <button id="globe-region" type="button" hidden>Áncash <span aria-hidden="true">↗</span></button>
+            <button id="globe-inset" type="button" aria-label="Abrir el mapa regional de Áncash" hidden>
+              <canvas id="globe-field" width="65" height="92" aria-hidden="true"></canvas>
+              <span><small>Detalle de Áncash</small><strong id="globe-layer"></strong><span id="globe-scale"></span><b>Abrir región ↗</b></span>
+            </button>
+            <div class="legend" id="legend" aria-label="Escala del mapa"></div>
+          </div>
+          </div>
+          <div class="map-provenance"><label class="contour-control"><input id="map-contours" type="checkbox" checked> Curvas · 250 m</label><span id="atlas-hint"></span><span id="map-source">Datos simulados</span></div>
+          <div class="comparison" id="comparison" hidden><label for="compare-slider"><span>GFS · 27 km</span><span>Regional · 3 km</span></label><input id="compare-slider" type="range" value="50" aria-label="Proporción visible de GFS"></div>
+          <div class="compare-toggle" id="compare-control" hidden><button type="button" id="toggle-compare" aria-pressed="false">Comparar GFS y regional</button></div>
+          <div class="timeline">
+            <button class="step-button" id="previous-hour" type="button" aria-label="Hora anterior">‹</button>
+            <button class="play-button" id="play" type="button" aria-label="Reproducir horas" aria-pressed="false"><span aria-hidden="true"></span></button>
+            <button class="step-button" id="next-hour" type="button" aria-label="Hora siguiente">›</button>
+            <div class="time-control">
+              <div class="time-label"><label for="hour">Hora de Lima</label><output for="hour" id="map-time">—</output></div>
+              <input type="range" id="hour" min="0" max="0" value="0" step="1">
+              <div class="time-ticks" id="time-ticks" aria-hidden="true"></div>
+            </div>
+            <select id="playback-speed" aria-label="Velocidad de reproducción"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          </div>
+          <label class="map-day">Día del pronóstico <select id="forecast-day" aria-label="Día del pronóstico"></select></label>
+
+
+    </section>
+
+        <aside class="panel conditions" aria-labelledby="community-name">
+          <div class="conditions-title">
+            <p id="conditions-date">Áncash</p>
+            <h3 id="community-name">Huaraz</h3>
+          </div>
+          <div class="main-reading">
+            <div><div id="temperature" class="temperature">—</div><div class="reading-label">Temperatura a 2 m</div></div>
+            <div class="climate-condition" id="climate-condition"></div>
+          </div>
+          <dl class="conditions-grid">
+            <div><dt>Humedad</dt><dd id="humidity">—</dd></div>
+            <div><dt>Viento a 10 m</dt><dd id="wind">—</dd></div>
+          </dl>
+          <dl class="conditions-grid conditions-extra"><div><dt>Mín. / máx. del día</dt><dd id="day-extrema">—</dd></div><div><dt>Elevación</dt><dd id="point-elevation">—</dd></div></dl>
+          <div class="cold-reading" id="cold-reading"><span aria-hidden="true">❄</span><div><strong id="cold-state">Umbral térmico</strong><small id="cold-detail">Temperatura del aire a 2 m</small></div></div>
+          <div class="daily-chart">
+            <div class="chart-heading"><h4>Temperatura por hora</h4><span>°C</span></div>
+            <canvas id="temp-chart" role="img" aria-label="Serie de temperatura sin datos"></canvas>
+            <div id="chart-ticks" class="chart-ticks" aria-hidden="true"></div>
+          </div>
+        </aside>
+      </div>
+      <article class="territory-report" id="mountain">
+        <header><h3>Explora una ruta de montaña</h3><small data-model-source>Esperando el pronóstico…</small></header>
+        <div class="route-layout">
+          <aside class="route-controls">
+            <label>Buscar sendero<input id="trail-search" type="search" placeholder="Laguna o punto de partida"></label>
+            <div id="trail-options" aria-label="Senderos disponibles"></div>
+            <label>Día de salida<select id="route-day"></select></label>
+            <div class="route-times"><label>Salida A<select id="route-start"></select></label><label>Comparar con B<select id="route-alt"></select></label></div>
+            <label>Duración estimada de ida<select id="route-duration"></select></label>
+            <details><summary>Importar mi propia ruta</summary><label class="gpx-picker"><input type="file" id="route-file" accept=".gpx"><span>Elegir archivo GPX</span></label><small id="route-import-status" role="status"></small></details>
+          </aside>
+          <div class="route-view">
+            <h4 id="trail-title"></h4><p id="trail-meta"></p>
+            <div id="trail-map"><canvas id="route-sketch" aria-hidden="true"></canvas><div id="trail-pins" aria-label="Puntos del sendero"></div><span class="trail-north">N ↑</span></div>
+            <small>Cartografía © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Relieve <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen</a>. Para consultar el clima en ruta.</small>
+            <div id="trail-detail" aria-live="polite"></div><p id="mountain-status"></p>
+          </div>
+        </div>
+        <details class="trail-table"><summary>Ver pronóstico de todos los puntos</summary><div id="mountain-result" class="territory-results"></div></details>
+      </article>
+    </section>
+
+    <section class="shell agriculture" id="heladas" data-view="heladas" hidden aria-labelledby="frost-title">
+      <div class="section-head"><div><p class="eyebrow">AGROPACHA · HELADAS</p><h2 id="frost-title">Alertas de frío</h2></div></div>
+      <article class="territory-report" id="parcel-alert">
+        <header><h3>Mis parcelas</h3><small data-model-source>Esperando el pronóstico…</small></header>
+        <p id="parcel-alert-status" role="status"></p>
+        <ul id="parcel-alert-result" class="parcel-alert-list"></ul>
+        <a class="quiet-button" href="#parcela">Guardar o editar una parcela ↗</a>
+      </article>
+      <div class="section-head"><div><h3>Frío en el punto seleccionado</h3><p>Elige el umbral para explorar las horas de frío.</p></div>
+        <div class="control-row"><label class="place-select"><span>Umbral térmico</span><span class="select-control"><select id="threshold"><option value="2">2 °C</option><option value="0" selected>0 °C</option><option value="-2">−2 °C</option><option value="custom">Personalizado</option></select></span></label><label id="custom-limit" hidden>°C <input id="custom-threshold" type="number" min="-40" max="30" step="0.5" value="0"></label></div>
+      </div>
+      <div class="panel frost-panel"><div><p>Temperatura mínima del periodo</p><strong id="frost-min">—</strong><small id="frost-min-time"></small></div><div><p>Horas bajo el umbral</p><strong id="frost-hours">—</strong><small id="frost-window"></small></div><div><p>Comunidad</p><strong id="frost-place">Huaraz</strong><small>Temperatura del aire a 2 m.</small></div></div>
+      <div class="frost-lab"><div class="panel data-panel"><div class="chart-heading"><h3>Temperatura y umbral</h3><span id="frost-date"></span></div><canvas id="frost-chart" role="img" aria-label="Gráfico térmico"></canvas><div class="chart-key"><span>Regional</span><span>GFS</span><span>Umbral</span></div></div><div class="data-panel frost-action"><h3>Ventanas críticas</h3><p id="frost-advice"></p><ul id="frost-windows"></ul><button class="quiet-button" id="frost-map" type="button">Ver exposición en el mapa</button></div></div>
+
+    </section>
+
+    <section class="shell module-section paper-band" id="planner" data-view="planner" hidden aria-labelledby="planner-title">
+      <div class="section-head"><div><p class="eyebrow">AGROPACHA · PRONÓSTICO</p><h2 id="planner-title">El tiempo en tu campo.</h2><button type="button" class="territory-jump" data-territory="visits">Buscar horas para una visita ↓</button><p id="planner-context">Calendario agroclimático</p></div><div class="control-row"><label class="daily-place">Comunidad <select id="planner-community"></select></label><button type="button" class="quiet-button" id="days-back" aria-label="Días anteriores">‹</button><button type="button" class="quiet-button" id="days-next" aria-label="Días siguientes">›</button></div></div>
+      <p class="planner-source" id="planner-source" role="status"></p>
+      <div id="planner-days" class="planner-days" role="group" aria-label="Días disponibles"></div>
+      <div class="day-instruments">
+        <article class="weather-detail"><header><h3 id="planner-hourly-title" tabindex="-1">Tiempo por hora</h3><output id="planner-clock-time" for="planner-clock">—</output></header>
+          <div class="hour-highlights"><div class="hour-condition" id="planner-symbol"></div><dl><div><dt>Temperatura</dt><dd id="planner-selected-temp">—</dd></div><div><dt>Humedad</dt><dd id="planner-selected-rh">—</dd></div><div><dt>Viento</dt><dd id="planner-selected-wind">—</dd></div></dl></div>
+          <div id="planner-curve" class="planner-curve"></div>
+          <label for="planner-clock" class="clock-label">Explorar horas <span>Hora de Lima</span></label><input id="planner-clock" type="range" min="0" max="0" value="0" step="1" disabled>
+        </article>
+        <article class="rose-detail"><h3>Rosa de los vientos</h3><p>De dónde viene el viento este día</p><div id="planner-rose"></div><strong id="planner-wind-summary"></strong><div class="rose-legend" aria-label="Velocidad del viento"><span>Menos de 3</span><span>3 a &lt;6</span><span>6+ m/s</span></div><small id="planner-wind-scale"></small></article>
+      </div>
+      <div class="planner-detail"><div class="panel data-panel"><div class="chart-heading"><h3 id="planner-day-title">Pronóstico horario</h3><span id="planner-range"></span></div><div class="table-scroll"><table><thead><tr><th>Hora</th><th>Temp.</th><th>Humedad</th><th>Viento</th><th>Umbral</th></tr></thead><tbody id="planner-hours"></tbody></table></div></div><aside class="data-panel planner-notes"><h3>Plan de trabajo</h3><label>Actividad<select id="activity"><option>Protección contra frío</option><option>Siembra</option><option>Riego</option><option>Cosecha</option><option>Aplicación de productos</option></select></label><p id="activity-note"></p><p id="planner-crop"></p><a class="quiet-button" href="#heladas">Revisar ventanas de frío</a></aside></div>
+
+      <article class="territory-report" id="visits"><header><h3>Horas para visitar</h3><small data-model-source>Esperando el pronóstico…</small></header>
+        <p>Al elegir una comunidad te mostramos el atractivo más cercano del catálogo. Puedes elegir otro para comparar las horas con menos viento entre las 07 y las 17 h.</p>
+        <div class="territory-inputs">
+          <label>Atractivo<select id="visit-site">
+              <optgroup label="Huaylas">
+                <option data-lat="-8.994163" data-lon="-77.671113">Laguna Parón</option>
+              </optgroup>
+              <optgroup label="Yungay">
+                <option data-lat="-9.075358" data-lon="-77.646014">Laguna Chinancocha</option>
+                <option data-lat="-9.010526" data-lon="-77.612097">Laguna 69</option>
+                <option data-lat="-9.15039" data-lon="-77.736585">Campo Santo de Yungay</option>
+                <option data-lat="-9.043326" data-lon="-77.597419">Mirador de Portachuelo</option>
+                <option data-lat="-9.094526" data-lon="-77.669047">Sendero María Josefa</option>
+                <option data-lat="-9.200276" data-lon="-77.710038">Cueva de Guitarrero</option>
+              </optgroup>
+              <optgroup label="Carhuaz">
+                <option data-lat="-9.273473" data-lon="-77.649503">Cascada Bruja Armanán</option>
+                <option data-lat="-9.32846" data-lon="-77.553324">Comunidad de Vicos</option>
+                <option data-lat="-9.212135" data-lon="-77.549776">Laguna 513</option>
+                <option data-lat="-9.282535" data-lon="-77.452579">Laguna Rocotuyoc</option>
+                <option data-lat="-9.359295" data-lon="-77.516156">Sitio arqueológico de Honcopampa</option>
+              </optgroup>
+              <optgroup label="Huaraz">
+                <option data-lat="-9.484431" data-lon="-77.428987">Laguna Churup</option>
+                <option data-lat="-9.546666" data-lon="-77.442638">Laguna Tsaquicocha</option>
+                <option data-lat="-9.496281" data-lon="-77.363694">Quebrada Shallap</option>
+              </optgroup>
+              <optgroup label="Huari">
+                <option data-lat="-9.594" data-lon="-77.177">Chavín de Huántar</option>
+              </optgroup>
+              <optgroup label="Recuay">
+                <option data-lat="-9.728583" data-lon="-77.330361">Laguna Querococha</option>
+              </optgroup>
+              <optgroup label="Bolognesi">
+                <option data-lat="-10.123722" data-lon="-77.146306">Pueblo de Huasta</option>
+              </optgroup>
+          </select></label>
+          <label>Duración<select id="visit-length"><option value="2">2 horas</option><option value="3">3 horas</option><option value="4">4 horas</option></select></label>
+        </div>
+        <p id="visits-status" role="status"></p><div id="visits-result" class="territory-results"></div>
+      </article>
+    </section>
+
+    <section class="shell module-section" id="cooperativa" data-view="cooperativa" hidden aria-labelledby="coop-title">
+      <header class="coop-cover">
+        <p>Cooperativa agrícola · Validación histórica de Áncash</p>
+        <h2 id="coop-title">Balance de heladas</h2><button type="button" class="territory-jump" data-territory="municipal">Ver exposición por distrito ↓</button>
+        <p>Consulta qué madrugadas frías detectó cada modelo en tu comunidad.</p>
+      </header>
+      <div class="coop-toolbar">
+        <label>Comunidad<select id="coop-place"></select></label>
+        <label>Punto de análisis<select id="coop-sector"><option>Localidad</option><option>Zona alta</option></select></label>
+        <label>Bloque de validación<select id="coop-fold"><option value="junio">Junio de 2024</option><option value="mayo">Mayo de 2024</option></select></label>
+      </div>
+      <p id="coop-status" role="status"></p><button id="coop-retry" type="button" hidden>Reintentar</button>
+      <div id="coop-report" hidden>
+        <div class="coop-grid">
+          <article class="coop-reference">
+            <h3>Madrugadas bajo cero</h3><strong id="coop-total"></strong><p id="coop-caption"></p>
+            <div class="coop-strip" id="coop-strip" aria-hidden="true"></div>
+            <small>Referencia regional WRF · Aire a 2 m</small>
+          </article>
+          <article class="coop-panel"><h3>Desempeño por modelo</h3>
+            <p>Selecciona un resultado para ver sus fechas.</p>
+            <div id="coop-matrix"></div>
+          </article>
+        </div>
+        <article class="coop-panel coop-cases">
+          <div class="coop-case-head"><div><h3>Detalle por madrugada</h3><p id="coop-selection"></p></div><button type="button" id="coop-clear">Ver todos los casos</button></div>
+          <div class="coop-scroll"><table><caption class="sr-label">Temperaturas mínimas de madrugada por fecha y modelo</caption>
+            <thead><tr><th>Fecha</th><th>Modelo</th><th>Resultado</th><th>Mínima WRF</th><th>Mínima prevista</th><th>Diferencia</th></tr></thead>
+            <tbody id="coop-rows"></tbody></table></div>
+          <p id="coop-empty" hidden>Sin madrugadas con este resultado en la selección.</p>
+          <div id="coop-case" aria-live="polite" hidden></div>
+        </article>
+        <details class="coop-method"><summary>Cómo leer el balance</summary><p>Evaluamos la celda seleccionada a la 01:00 y las 04:00, hora de Lima. Incluimos madrugadas con ambas lecturas. Hay un evento cuando al menos una temperatura del aire es inferior a 0 °C. «Detectada» indica que WRF y el modelo cruzaron el umbral, «Omitida» que solo WRF lo cruzó y «Falsa alarma» que solo el modelo lo cruzó. WRF es una simulación de referencia. La diferencia se calcula como modelo menos WRF.</p></details>
+      </div>
+
+      <article class="territory-report" id="municipal"><header><h3>Exposición al frío por distrito</h3><small data-model-source>Esperando el pronóstico…</small></header>
+        <p>Porcentaje máximo de celdas con temperatura inferior a 0 °C a una misma hora. Solo se evalúan centros de celda dentro de la grilla y del límite distrital.</p><div class="territory-inputs"><label>Horizonte<select id="district-range"><option value="12">12 horas</option><option value="24" selected>24 horas</option><option value="48">48 horas</option></select></label><button type="button" id="district-export">Descargar CSV</button></div>
+        <p id="municipal-status" role="status"></p>
+        <div class="district-layout">
+          <figure class="district-figure">
+            <figcaption><strong>Pico de celdas bajo cero por distrito</strong><small>Pasa el cursor o toca un distrito para ver su porcentaje.</small></figcaption>
+            <div class="district-map">
+              <canvas id="district-sketch" width="420" height="840" role="img" aria-label="Mapa de exposición por distrito. Los porcentajes también se muestran en la tabla."></canvas>
+              <div id="district-tip" hidden></div>
+            </div>
+            <div class="district-scale"><span>0 %</span><i aria-hidden="true"></i><span>100 %</span><span class="district-no-data">Sin datos</span></div>
+          </figure>
+          <div id="municipal-result" class="territory-results" role="region" aria-label="Exposición por distrito" tabindex="0"></div>
+        </div>
+      </article>
+    </section>
+    <section class="shell module-section analytics-section" id="analytics" data-view="analytics" hidden aria-labelledby="analytics-title">
+      <div class="report-header"><div><p class="eyebrow">AGROPACHA · ANÁLISIS</p><h2 id="analytics-title">Validación de modelos</h2><p>Validación histórica de la mezcla E39 + E42 frente a WRF. Cada bloque se predijo con modelos ajustados en fechas anteriores.</p></div><button type="button" id="report-export" disabled>Descargar métricas ↓</button></div>
+      <div class="report-switch" role="group" aria-label="Vista del informe"><button type="button" data-report="overview" aria-pressed="true" aria-controls="report-overview">Rendimiento</button><button type="button" data-report="spatial" aria-pressed="false" aria-controls="report-spatial">Diagnóstico espacial</button></div>
+      <div class="analytics-controls panel" id="analytics-controls"><label>Experimento<select id="analysis-model"><option value="agropacha">AgroPacha E39 + E42 (50/50)</option><option value="gfs">GFS interpolado</option></select></label><label>Bloque<select id="analysis-fold"><option value="junio">Junio de 2024</option><option value="mayo">Mayo de 2024</option></select></label><label>Variable<select id="analysis-variable"><option value="T">Temperatura</option><option value="RH">Humedad</option><option value="U">Viento U</option><option value="V">Viento V</option></select></label><label>Zona<select id="analysis-zone"><option value="all">Dominio completo</option><option value="north">Mitad norte</option><option value="south">Mitad sur</option></select></label><label>Elevación<select id="analysis-elevation"><option value="all">Todas</option><option value="low">Tercio inferior</option><option value="middle">Tercio medio</option><option value="high">Tercio superior</option></select></label></div>
+      <div class="report-status"><p id="analytics-status" role="status"></p><button id="report-retry" type="button" hidden>Reintentar</button></div>
+      <div id="report-results" hidden>
+        <div class="analytics-kpis" id="analysis-kpis"></div>
+        <div id="report-overview">
+          <div class="report-grid">
+            <article class="report-panel series-panel"><header><div><h3>Predicción y referencia</h3><p id="series-context"></p></div><div class="report-key"><span>WRF</span><span>Modelo</span></div></header>
+              <canvas id="report-series" role="img" aria-label="Serie temporal de validación"></canvas>
+              <div class="series-reader"><label for="series-index">Lectura de la serie</label><input type="range" id="series-index" min="0" value="0" max="0"><output id="series-reading" for="series-index"></output></div>
+            </article>
+            <article class="report-panel terrain-report"><header><div><h3>Error por elevación</h3><p>RMSE por tercil · dominio completo</p></div></header><div id="report-terciles"></div><p id="terrain-note"></p></article>
+          </div>
+          <article class="report-panel model-matrix"><header><div><h3>Comparación de experimentos</h3><p>Bloque completo · orden por Skill local</p></div></header><div class="matrix-scroll"><table><thead><tr><th>Experimento</th><th>Skill local ↑</th><th>Δ vs. GFS</th><th id="matrix-rmse">RMSE ↓</th><th>F1 bajo 0 °C ↑</th></tr></thead><tbody id="report-models"></tbody></table></div><details><summary>Ficha del experimento seleccionado</summary><dl class="model-properties" id="model-properties"></dl><p id="analysis-extremes"></p></details></article>
+        </div>
+        <div id="report-spatial" hidden>
+          <article class="report-panel report-cartography"><header><div><h3>Comparación espacial</h3><p id="case-note"></p></div><div class="report-date"><label>Fecha<select id="analysis-date"></select></label><label>Hora de Lima<select id="analysis-time"></select></label></div></header><div class="science-maps" id="science-maps"></div><div class="cell-reader"><label>Fila sur → norte<input type="number" id="report-row" min="1" max="70" value="28"></label><label>Columna oeste → este<input type="number" id="report-col" min="1" max="35" value="20"></label><output id="cell-reading" for="report-row report-col"></output></div><p id="map-scale" class="science-scale"></p></article>
+          <article class="report-panel report-diagnostic"><header><div><h3 id="analysis-chart-title">Distribución del error</h3><p id="analysis-chart-note"></p></div><label>Gráfico<select id="analysis-chart-mode"><option value="histogram">Histograma del error</option><option value="scatter">Modelo frente a WRF</option><option value="elevation">RMSE por elevación</option><option value="series">Serie en la ubicación</option></select></label></header><canvas id="analysis-chart" role="img" aria-label="Resultados de validación"></canvas></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell module-section" id="parcela" data-view="parcela" hidden aria-labelledby="parcel-title">
+      <div class="section-head"><div><p class="eyebrow">Mi parcela</p><h2 id="parcel-title">Explora tu parcela.</h2><p>Elige un punto en Áncash para comparar sus temperaturas con las de cada cultivo.</p></div></div>
+      <div class="parcel-studio">
+        <header class="parcel-bar">
+          <div class="parcel-map-heading"><span class="parcel-grid-mark" aria-hidden="true"></span><h3 id="parcel-map-heading">Mapa de parcelas</h3></div>
+          <div class="parcel-selectors">
+            <label id="parcel-saved-control" hidden><span class="sr-label">Escoger parcela guardada</span><select id="parcel-saved"><option value="">Mis parcelas…</option></select></label>
+            <label><span class="sr-label">Centrar en comunidad</span><select id="parcel-community"><option value="">Ir a comunidad…</option></select></label>
+          </div>
+        </header>
+        <aside class="parcel-summary" aria-labelledby="parcel-summary-title">
+          <p class="parcel-kicker">Punto seleccionado</p><h3 id="parcel-summary-title">Ubicación</h3>
+          <p id="parcel-summary-community"></p>
+          <dl class="parcel-readings"><div><dt>Temperatura</dt><dd id="parcel-temp">—</dd></div><div><dt>Humedad</dt><dd id="parcel-rh">—</dd></div><div><dt>Viento</dt><dd id="parcel-wind">—</dd></div><div><dt>Elevación</dt><dd id="parcel-altitude">—</dd></div></dl>
+          <div class="parcel-map-options"><p class="parcel-kicker">Mapa base</p><div role="group" aria-label="Mapa base de la parcela"><button id="parcel-satellite" type="button" aria-pressed="true">Satélite</button><button id="parcel-relief" type="button" aria-pressed="false">Relieve</button></div>
+            <label><input id="parcel-grid" type="checkbox" checked> Ver grilla de 3 km</label>
+          </div>
+          <div class="parcel-context-links"><a href="#planner">Ver pronóstico <span aria-hidden="true">↗</span></a><button type="button" data-open-guide>Preguntar a PachaIA ↗</button></div>
+        </aside>
+        <section class="parcel-cartography" aria-labelledby="parcel-map-heading">
+          <div class="parcel-map-view">
+            <canvas id="parcel-map" tabindex="0" aria-label="Selector de parcela. Haz clic o usa las flechas para desplazar el punto una celda. También puedes ingresar las coordenadas en la ficha."></canvas>
+            <span class="parcel-north" aria-hidden="true">↑ N</span>
+            <div class="parcel-map-tools"><button type="button" id="parcel-zoom-in" aria-label="Acercar mapa de parcelas">+</button><button type="button" id="parcel-zoom-out" aria-label="Alejar mapa de parcelas">−</button></div>
+            <a class="parcel-basemap-credit" href="https://worldview.earthdata.nasa.gov/?l=Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual" target="_blank" rel="noopener">Landsat WELD · NASA GIBS</a><span id="parcel-dem-credit" hidden>Relieve WRF · Áncash</span>
+          </div>
+          <div class="parcel-map-foot"><span><i></i> Celda de pronóstico</span><span id="parcel-coordinates"></span></div>
+        </section>
+        <section class="crop-comparison" aria-labelledby="parcel-fit-title">
+          <p class="parcel-kicker">Comparador de cultivos</p><h3 id="parcel-fit-title">Afinidad térmica</h3>
+          <p>Porcentaje de lecturas en el rango de temperatura de cada cultivo.</p>
+          <label class="parcel-source">Datos para comparar<select id="parcel-fit-source"><option value="forecast">Pronóstico seleccionado</option><option value="history">Validación · junio 2024</option></select></label><div id="parcel-horizon" role="status"></div><ol id="parcel-fit-list" aria-label="Cultivos ordenados por coincidencia térmica"></ol>
+          <details class="parcel-method"><summary>Cálculo y fuentes</summary><p>El pronóstico cubre hasta 72 horas desde la hora seleccionada en el Atlas. La validación usa las predicciones históricas disponibles para la celda. En ambos casos se divide el número de temperaturas dentro del rango entre el total de lecturas válidas. Para decidir la siembra también cuentan la variedad, el suelo, el agua y el clima de toda la campaña.</p>
+          <p>Rangos de referencia de <a href="https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1971" target="_blank" rel="noopener">papa</a>, <a href="https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2114" target="_blank" rel="noopener">trigo</a> y <a href="https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2175" target="_blank" rel="noopener">maíz</a> de FAO EcoCrop. Para la quinua se usa el clima descrito para <a href="https://repositorio.inia.gob.pe/items/7ffa2fd3-3920-4b32-8552-b46f9828fc9f" target="_blank" rel="noopener">Pasankalla por el INIA</a>.</p></details>
+        </section>
+      </div>
+      <form class="parcel-form" id="parcel-form" aria-labelledby="parcel-form-title"><div class="parcel-record-title"><p class="eyebrow">Guardar ubicación</p><h3 id="parcel-form-title">Ficha de la parcela</h3></div><label>Nombre de la parcela<input id="parcel-name" required maxlength="45" placeholder="Ej. Chacra del valle"></label><label>Cultivo<select id="parcel-crop"><option>Papa</option><option>Maíz</option><option>Quinua</option><option>Trigo</option><option>Otro</option></select></label><label>Latitud<input id="parcel-lat" type="number" step="any" required></label><label>Longitud<input id="parcel-lon" type="number" step="any" required></label><label>Idioma preferido<select id="parcel-language"><option value="es">Español</option><option value="qu">Quechua</option></select></label><label>Umbral (°C)<input id="parcel-threshold" type="number" step="0.5" min="-40" max="30" value="0" required></label><div class="parcel-actions"><button type="submit" class="primary-button">Guardar parcela</button><button type="button" id="parcel-from-map" class="quiet-button">Usar punto del Atlas</button></div><p id="parcel-feedback" role="status"></p></form>
+      <section class="parcel-library" aria-labelledby="parcel-library-title">
+        <header><h3 id="parcel-library-title">Parcelas guardadas</h3><button class="quiet-button" type="button" id="parcel-add">Agregar parcela</button></header>
+        <p id="parcel-list-empty">Aquí aparecerán las parcelas que guardes.</p>
+        <ul id="parcel-list"></ul>
+        <p id="parcel-list-status" role="status"></p>
+      </section>
+
+    </section>
+
+    <section class="model-feature" id="modelo" data-view="inicio" aria-labelledby="model-title">
+      <div class="shell model-feature-inner">
+        <div class="model-copy">
+          <p class="eyebrow">El modelo</p>
+          <h2 id="model-title">Del pronóstico global<br><em>al valle.</em></h2>
+          <p class="model-lede">Dos comunidades vecinas pueden pasar la misma noche a temperaturas muy distintas. AgroPacha combina el pronóstico global con el relieve para estimar la temperatura, la humedad y el viento en celdas de 3 km.</p>
+          <div class="model-disclosures">
+            <details><summary>Territorio y variables</summary><p>La grilla cubre la Cordillera Blanca y el Callejón de Huaylas. Estima temperatura y humedad a 2 m del suelo y las dos componentes del viento a 10 m.</p></details>
+            <details><summary>Cómo se entrena</summary><p>Entrenamos AgroPacha con 2 935 horas de GFS y WRF. Para cada hora, el ensamble combina nueve tiempos de GFS entre seis horas antes y seis horas después, el contexto de los últimos días y el relieve. El pronóstico final promedia las ramas E39 y E42.</p></details>
+            <details><summary>Cómo se evalúa</summary><p>Comparamos las predicciones con simulaciones regionales WRF en bloques temporales separados del entrenamiento. En Análisis puedes explorar los resultados de mayo y junio de 2024.</p></details>
+          </div>
+        </div>
+        <figure class="model-figure">
+          <figcaption><strong>Temperatura del aire</strong><span>19 jun 2024 · 04:00 h de Lima</span></figcaption>
+          <div class="model-map" id="model-map">
+            <img src="assets/validacion-gfs.png" width="900" height="580" alt="" decoding="async" loading="lazy">
+            <img class="model-fine" src="assets/validacion-agropacha.png" width="900" height="580" alt="" decoding="async" loading="lazy">
+            <div aria-hidden="true" class="model-map-places"><span style="left:23.6%;top:8.5%">Caraz</span><span style="left:41.9%;top:49%">Carhuaz</span><span style="left:54.9%;top:91.7%">Huaraz</span></div>
+            <span class="model-divider" aria-hidden="true"><i>‹ ›</i></span>
+            <input id="model-swipe" type="range" min="0" max="100" value="45" aria-label="Porción del mapa que muestra GFS" aria-valuetext="45 % GFS, 55 % modelo regional">
+          </div>
+          <div class="model-sources"><span><b>27 km</b> GFS</span><span>AgroPacha E39 + E42 <b>3 km</b></span></div>
+          <div class="model-map-guide"><span class="model-scale" aria-label="Escala de temperatura desde menos ocho hasta veinte grados Celsius"><span>−8 °C</span><i></i><span>20 °C</span></span><span>Desliza para comparar</span></div>
+          <a class="model-link" id="story-compare" href="#explorador">Abrir comparador en el atlas <span aria-hidden="true">↗</span></a>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Agro<span class="brand-ai">Pacha</span></span></a><span>Neuralis · Hackathon IA PUCP 2026</span></div>
+  </footer>
+  <aside id="pachamama" aria-label="Guía PachaIA">
+    <div id="guide-stage">
+      <div id="guide-pet">
+        <div id="guide-note">
+          <button id="guide-tip" type="button" aria-controls="guide-chat"><strong>PachaIA</strong><span id="guide-tip-text"></span></button>
+          <button id="guide-dismiss" type="button" aria-label="Ocultar consejo">×</button>
+        </div>
+        <button id="guide-launch" type="button" aria-expanded="false" aria-controls="guide-chat" aria-label="Abrir chat con PachaIA" aria-describedby="guide-help" title="Abrir chat · Arrastra para mover">
+          <img src="assets/pachamama.webp" width="52" height="52" alt="" draggable="false"><i aria-hidden="true"></i>
+        </button>
+        <span class="sr-label" id="guide-help">Arrastra a PachaIA o usa las flechas para moverla. Pulsa Enter para conversar.</span>
+      </div>
+    </div>
+    <div id="guide-chat" role="dialog" aria-labelledby="guide-title" hidden>
+      <header class="guide-head">
+        <img src="assets/pachamama.webp" alt="" width="54" height="54">
+        <div><h2 id="guide-title">PachaIA</h2><small>Tu guía de AgroPacha</small></div>
+        <button type="button" id="guide-close" aria-label="Cerrar conversación">×</button>
+      </header>
+      <div class="guide-tools"><span id="guide-view"></span><label><span class="sr-label">Idioma del chat</span><select id="guide-language"><option value="es">Español</option><option value="qu">Quechua de Áncash</option></select></label></div>
+      <div id="guide-log" role="log" aria-label="Conversación con PachaIA" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+      <div id="guide-choices" aria-label="Preguntas sugeridas"></div>
+      <form id="guide-form"><label class="sr-label" for="guide-input">Tu mensaje</label><input id="guide-input" maxlength="200" placeholder="Escribe tu pregunta…" autocomplete="off" required><button type="submit" aria-label="Enviar mensaje">↑</button></form>
+    </div>
+  </aside>
+  </div>
+</body>
+</html>
