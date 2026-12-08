@@ -10,7 +10,7 @@ AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km
 
 ## Ejecutar la web
 
-1. Desde la raíz del repositorio, crea un entorno con Python 3.14 e instala las dependencias. Estos comandos son para PowerShell.
+1. Abre la carpeta del repositorio en VS Code. En el menú **Terminal → Nueva terminal**, ejecuta estos comandos desde la raíz del proyecto para crear el entorno con Python 3.14 e instalar las dependencias en Windows.
 
    ```powershell
    py -3.14 -m venv .venv
@@ -35,7 +35,7 @@ Para generar el mapa de heladas de las próximas 24 horas con los mismos pesos y
 .\.venv\Scripts\python.exe app/ejemplo_producto.py
 ```
 
-La interfaz y el pronóstico funcionan sin claves de API. Para habilitar el dictado y la síntesis de voz opcionales, instala `app/frontend/requirements-voice.txt` en el mismo entorno y ejecuta `python -m app.frontend.voice_api` para descargar los modelos de voz. [Funciones y configuración del producto](app/frontend/README.md).
+La interfaz y el pronóstico funcionan sin claves de API. PachaIA explica el pronóstico en un chat de texto en español y quechua de Áncash. [Funciones y configuración del producto](app/frontend/README.md).
 
 ## Del GFS al pronóstico de AgroPacha
 

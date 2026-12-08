@@ -47,7 +47,7 @@
 
 **¿Cómo llega el pronóstico desde GFS hasta cada vista?** El flujo final usa GFS de Open-Meteo con caché, prepara las ventanas temporales y el relieve como en el notebook y carga los pesos de la submission elegida. Cada grilla horaria devuelve humedad, temperatura y viento U y V. La web usa la serie por celda para detectar frío en parcelas, toma muestras a lo largo de rutas según la hora de paso, compara franjas para visitas y agrupa las celdas por distrito. El atlas permite consultar el relieve y explorar el viento. La web carga los pesos publicados de E39 + E42 y calcula la mezcla al 50/50. Comparte con el ejemplo de heladas una caché de seis horas para GFS y reutiliza las predicciones del ensamble.
 
-**¿Qué herramientas complementan el pronóstico?** PachaIA explica el pronóstico seleccionado en español y quechua de Áncash–Huailas, con voz cuando el servicio está disponible. Análisis compara GFS interpolado, la mezcla E39 + E42 reconstruida fuera de muestra y WRF en los cortes históricos de mayo y junio de 2024, con filtros de zona y elevación. Cooperativa presenta un balance histórico de heladas con descarga de la base que usa el informe de Power BI.
+**¿Qué herramientas complementan el pronóstico?** PachaIA explica el pronóstico seleccionado mediante un chat de texto en español y quechua de Áncash–Huailas. Análisis compara GFS interpolado, la mezcla E39 + E42 reconstruida fuera de muestra y WRF en los cortes históricos de mayo y junio de 2024, con filtros de zona y elevación. Cooperativa presenta un balance histórico de heladas con descarga de la base que usa el informe de Power BI.
 
 ## 6. Limitaciones y próximos pasos
 
