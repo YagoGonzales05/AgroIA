@@ -8,24 +8,13 @@ MISMO formato que el input X de la competencia:
     grilla 0.25°: lat -7.25 a -11.25 (fila 0 = norte), lon -79.0 a -76.0 (columna 0 = oeste)
     times: 'YYYYMMDDHH' en UTC
 
-Uso:
-    from gfs_forecast import get_gfs_forecast, make_windows
-    X, times = get_gfs_forecast(forecast_hours=48)      # incluye 2 horas pasadas para la ventana t-2..t
-    Xw, tw = make_windows(X, times)                     # (horas, 3, 17, 13, 4) = [t-2, t-1, t]
-    Xp, tp = get_gfs_forecast(start_date="2026-07-01", end_date="2026-07-07")  # fechas pasadas
-    # ...normaliza igual que en tu entrenamiento y pásalo a tu modelo
-
-Requisitos: pip install numpy requests
-
-Límites del plan gratis de Open-Meteo: ~600 llamadas/min, 5,000/hora, 10,000/día.
-Cada descarga de la grilla completa cuenta como ~221 llamadas (una por punto).
-=> En tu producto, NO descargues en cada request del usuario: guarda el resultado
-   (cache) y refréscalo cada 1–6 horas. El GFS se actualiza 4 veces al día.
+El producto solicita 168 horas previas. app/ensemble_context.py forma las nueve
+posiciones del ensamble y sus medias por tiempo de calendario. La web y el ejemplo
+de heladas comparten una caché de seis horas para el pronóstico vigente.
 
 Regla de la hackathon: esta función es SOLO para el producto (datos actuales).
 No la uses para bajar más data de entrenamiento ni para la submission de Kaggle.
 """
-import json
 import os
 import time
 from datetime import datetime, timezone
@@ -86,8 +75,8 @@ def get_gfs_forecast(forecast_hours=48, past_hours=2, start_date=None, end_date=
     if cache_path and not start_date and os.path.exists(cache_path):
         age_h = (time.time() - os.path.getmtime(cache_path)) / 3600
         if age_h < cache_max_age_h:
-            d = np.load(cache_path)
-            return d["X"], d["times"]
+            with np.load(cache_path, allow_pickle=False) as cache:
+                return cache["X"], cache["times"]
 
     LA, LO = np.meshgrid(LATS, LONS, indexing="ij")
     pts = list(zip(LA.ravel().tolist(), LO.ravel().tolist()))
@@ -119,7 +108,15 @@ def get_gfs_forecast(forecast_hours=48, past_hours=2, start_date=None, end_date=
     X, t = X[ok], t[ok]
 
     if cache_path and not start_date:
-        np.savez_compressed(cache_path, X=X, times=t)
+        from tempfile import NamedTemporaryFile
+        from pathlib import Path
+        with NamedTemporaryFile(dir=Path(cache_path).parent, suffix=".npz", delete=False) as f:
+            tmp = Path(f.name)
+        try:
+            np.savez_compressed(tmp, X=X, times=t)
+            tmp.replace(cache_path)
+        finally:
+            tmp.unlink(missing_ok=True)
     return X, t
 
 

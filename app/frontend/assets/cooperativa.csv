@@ -1,0 +1,361 @@
+Comunidad,Sector,Altitud,DistanciaKm,Bloque,Fecha,Modelo,Resultado,MinWRF,MinModelo,HoraWRF,HoraModelo
+Huaraz,Localidad,3210,1.7,mayo,2024-05-15,GFS,Sin evento,8.4409,8.0734,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-15,AgroPacha,Sin evento,8.4409,8.7495,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-16,GFS,Sin evento,9.8754,9.7532,04:00,01:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-16,AgroPacha,Sin evento,9.8754,9.3431,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-18,GFS,Sin evento,9.2979,8.6958,04:00,01:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-18,AgroPacha,Sin evento,9.2979,8.6624,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-19,GFS,Sin evento,8.7071,8.1997,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-19,AgroPacha,Sin evento,8.7071,8.638,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-20,GFS,Sin evento,8.5448,8.1,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-20,AgroPacha,Sin evento,8.5448,8.818,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-21,GFS,Sin evento,7.8357,8.1871,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-21,AgroPacha,Sin evento,7.8357,8.5857,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-22,GFS,Sin evento,8.2697,7.3867,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-22,AgroPacha,Sin evento,8.2697,8.3062,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-23,GFS,Sin evento,6.7578,6.4501,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-23,AgroPacha,Sin evento,6.7578,7.6029,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-24,GFS,Sin evento,6.5839,6.9176,04:00,04:00
+Huaraz,Localidad,3210,1.7,mayo,2024-05-24,AgroPacha,Sin evento,6.5839,7.6173,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-15,GFS,Sin evento,4.1756,6.3547,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-15,AgroPacha,Sin evento,4.1756,3.3102,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-16,GFS,Sin evento,3.7122,7.65,04:00,01:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-16,AgroPacha,Sin evento,3.7122,3.4908,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-18,GFS,Sin evento,2.2072,6.9083,04:00,01:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-18,AgroPacha,Sin evento,2.2072,2.7279,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-19,GFS,Sin evento,3.3948,6.2187,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-19,AgroPacha,Sin evento,3.3948,2.9247,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-20,GFS,Sin evento,1.2522,6.1518,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-20,AgroPacha,Sin evento,1.2522,3.2435,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-21,GFS,Sin evento,2.1064,6.3858,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-21,AgroPacha,Sin evento,2.1064,2.6896,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-22,GFS,Sin evento,2.4783,5.4506,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-22,AgroPacha,Sin evento,2.4783,2.7884,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-23,GFS,Sin evento,2.3927,4.1846,01:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-23,AgroPacha,Sin evento,2.3927,1.4925,01:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-24,GFS,Sin evento,2.0587,4.8221,04:00,04:00
+Huaraz,Zona alta,4434,9.1,mayo,2024-05-24,AgroPacha,Sin evento,2.0587,1.8034,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-15,GFS,Sin evento,12.5868,3.7914,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-15,AgroPacha,Sin evento,12.5868,13.119,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-16,GFS,Sin evento,13.6318,4.0291,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-16,AgroPacha,Sin evento,13.6318,13.1714,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-18,GFS,Sin evento,12.9783,4.4029,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-18,AgroPacha,Sin evento,12.9783,12.6469,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-19,GFS,Sin evento,12.9197,2.7491,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-19,AgroPacha,Sin evento,12.9197,12.3561,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-20,GFS,Sin evento,12.3139,2.5467,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-20,AgroPacha,Sin evento,12.3139,12.2099,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-21,GFS,Sin evento,12.6931,3.1643,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-21,AgroPacha,Sin evento,12.6931,12.3835,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-22,GFS,Sin evento,12.1149,2.5627,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-22,AgroPacha,Sin evento,12.1149,12.0258,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-23,GFS,Sin evento,10.7227,0.8472,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-23,AgroPacha,Sin evento,10.7227,11.013,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-24,GFS,Sin evento,10.9575,1.3069,04:00,04:00
+Carhuaz,Localidad,2824,1.6,mayo,2024-05-24,AgroPacha,Sin evento,10.9575,11.3968,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-15,GFS,Sin evento,6.0811,6.9649,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-15,AgroPacha,Sin evento,6.0811,5.3592,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-16,GFS,Sin evento,5.9263,7.5622,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-16,AgroPacha,Sin evento,5.9263,5.4306,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-18,GFS,Sin evento,5.046,7.7433,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-18,AgroPacha,Sin evento,5.046,5.1056,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-19,GFS,Sin evento,4.4123,6.6281,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-19,AgroPacha,Sin evento,4.4123,4.8769,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-20,GFS,Sin evento,4.8093,6.262,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-20,AgroPacha,Sin evento,4.8093,4.9468,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-21,GFS,Sin evento,4.2082,6.4614,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-21,AgroPacha,Sin evento,4.2082,4.5014,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-22,GFS,Sin evento,4.381,6.1655,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-22,AgroPacha,Sin evento,4.381,4.3125,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-23,GFS,Sin evento,2.5533,4.6612,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-23,AgroPacha,Sin evento,2.5533,3.0278,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-24,GFS,Sin evento,2.7089,4.9031,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,mayo,2024-05-24,AgroPacha,Sin evento,2.7089,3.338,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-15,GFS,Sin evento,13.2129,6.9235,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-15,AgroPacha,Sin evento,13.2129,12.7115,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-16,GFS,Sin evento,12.7512,7.6416,04:00,01:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-16,AgroPacha,Sin evento,12.7512,12.7317,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-18,GFS,Sin evento,12.2378,7.8632,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-18,AgroPacha,Sin evento,12.2378,12.1165,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-19,GFS,Sin evento,12.4143,6.4753,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-19,AgroPacha,Sin evento,12.4143,11.9039,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-20,GFS,Sin evento,12.075,6.4099,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-20,AgroPacha,Sin evento,12.075,11.9564,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-21,GFS,Sin evento,12.1365,6.474,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-21,AgroPacha,Sin evento,12.1365,12.0037,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-22,GFS,Sin evento,11.8461,6.3944,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-22,AgroPacha,Sin evento,11.8461,11.8613,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-23,GFS,Sin evento,10.6473,4.9886,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-23,AgroPacha,Sin evento,10.6473,11.108,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-24,GFS,Sin evento,10.6917,5.2554,04:00,04:00
+Yungay,Localidad,2952,1.3,mayo,2024-05-24,AgroPacha,Sin evento,10.6917,11.3255,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-15,GFS,Sin evento,5.8534,6.3495,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-15,AgroPacha,Sin evento,5.8534,5.1736,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-16,GFS,Sin evento,4.9499,6.8255,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-16,AgroPacha,Sin evento,4.9499,4.4555,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-18,GFS,Sin evento,5.1268,6.9093,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-18,AgroPacha,Sin evento,5.1268,4.7523,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-19,GFS,Sin evento,5.3454,5.7117,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-19,AgroPacha,Sin evento,5.3454,4.4515,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-20,GFS,Sin evento,4.1797,5.9145,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-20,AgroPacha,Sin evento,4.1797,4.9672,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-21,GFS,Sin evento,3.2262,5.8889,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-21,AgroPacha,Sin evento,3.2262,3.9709,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-22,GFS,Sin evento,4.0501,5.7676,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-22,AgroPacha,Sin evento,4.0501,4.6486,01:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-23,GFS,Sin evento,3.0121,4.0831,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-23,AgroPacha,Sin evento,3.0121,2.4717,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-24,GFS,Sin evento,2.7793,4.3749,04:00,04:00
+Yungay,Zona alta,4289,9.6,mayo,2024-05-24,AgroPacha,Sin evento,2.7793,3.0273,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-15,GFS,Sin evento,13.6366,7.3705,01:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-15,AgroPacha,Sin evento,13.6366,12.9956,01:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-16,GFS,Sin evento,12.0404,7.9238,04:00,01:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-16,AgroPacha,Sin evento,12.0404,12.7937,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-18,GFS,Sin evento,12.3868,8.3939,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-18,AgroPacha,Sin evento,12.3868,12.3509,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-19,GFS,Sin evento,13.1826,7.4636,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-19,AgroPacha,Sin evento,13.1826,12.2843,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-20,GFS,Sin evento,12.7066,7.3947,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-20,AgroPacha,Sin evento,12.7066,12.3769,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-21,GFS,Sin evento,12.8029,7.1375,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-21,AgroPacha,Sin evento,12.8029,12.3408,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-22,GFS,Sin evento,12.5761,7.3247,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-22,AgroPacha,Sin evento,12.5761,12.1044,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-23,GFS,Sin evento,10.635,5.7659,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-23,AgroPacha,Sin evento,10.635,11.405,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-24,GFS,Sin evento,11.087,5.9891,04:00,04:00
+Caraz,Localidad,2293,1.0,mayo,2024-05-24,AgroPacha,Sin evento,11.087,11.4771,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-15,GFS,Sin evento,4.0384,6.6826,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-15,AgroPacha,Sin evento,4.0384,3.9638,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-16,GFS,Sin evento,2.4662,7.4051,04:00,01:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-16,AgroPacha,Sin evento,2.4662,3.3054,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-18,GFS,Sin evento,2.8263,7.6171,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-18,AgroPacha,Sin evento,2.8263,3.4785,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-19,GFS,Sin evento,3.1762,6.8725,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-19,AgroPacha,Sin evento,3.1762,3.1487,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-20,GFS,Sin evento,2.2879,7.0516,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-20,AgroPacha,Sin evento,2.2879,3.9122,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-21,GFS,Sin evento,2.6741,6.5978,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-21,AgroPacha,Sin evento,2.6741,2.5205,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-22,GFS,Sin evento,2.5466,6.9123,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-22,AgroPacha,Sin evento,2.5466,3.3289,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-23,GFS,Sin evento,2.2385,5.1967,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-23,AgroPacha,Sin evento,2.2385,1.5316,01:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-24,GFS,Sin evento,1.9192,5.4907,04:00,04:00
+Caraz,Zona alta,4467,9.9,mayo,2024-05-24,AgroPacha,Sin evento,1.9192,1.9394,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-15,GFS,Sin evento,6.0181,3.18,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-15,AgroPacha,Sin evento,6.0181,7.3506,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-16,GFS,Sin evento,7.4754,4.3097,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-16,AgroPacha,Sin evento,7.4754,7.4397,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-18,GFS,Sin evento,7.517,2.5243,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-18,AgroPacha,Sin evento,7.517,7.3308,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-19,GFS,Sin evento,7.9316,2.2519,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-19,AgroPacha,Sin evento,7.9316,7.3871,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-20,GFS,Sin evento,6.6645,2.5085,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-20,AgroPacha,Sin evento,6.6645,7.4419,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-21,GFS,Sin evento,7.1074,2.7207,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-21,AgroPacha,Sin evento,7.1074,7.3899,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-22,GFS,Sin evento,6.3954,2.0022,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-22,AgroPacha,Sin evento,6.3954,6.9651,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-23,GFS,Sin evento,4.4873,1.2359,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-23,AgroPacha,Sin evento,4.4873,6.0873,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-24,GFS,Sin evento,4.5843,1.3049,04:00,04:00
+Recuay,Localidad,3533,0.8,mayo,2024-05-24,AgroPacha,Sin evento,4.5843,5.7466,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-15,GFS,Sin evento,1.7646,3.7833,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-15,AgroPacha,Sin evento,1.7646,1.5791,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-16,GFS,Sin evento,2.2432,4.6923,01:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-16,AgroPacha,Sin evento,2.2432,1.609,01:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-18,GFS,Sin evento,2.2944,3.0629,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-18,AgroPacha,Sin evento,2.2944,1.2987,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-19,GFS,Sin evento,0.9096,3.0385,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-19,AgroPacha,Sin evento,0.9096,1.2506,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-20,GFS,Sin evento,0.2069,3.0828,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-20,AgroPacha,Sin evento,0.2069,1.0801,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-21,GFS,Sin evento,1.6504,3.3167,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-21,AgroPacha,Sin evento,1.6504,1.2421,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-22,GFS,Sin evento,0.2398,2.7262,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-22,AgroPacha,Sin evento,0.2398,0.7274,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-23,GFS,Sin evento,0.98,1.9643,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-23,AgroPacha,Sin evento,0.98,0.3005,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-24,GFS,Sin evento,0.8383,1.8257,04:00,04:00
+Recuay,Zona alta,4626,9.3,mayo,2024-05-24,AgroPacha,Sin evento,0.8383,0.2534,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-15,GFS,Sin evento,8.3009,7.1716,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-15,AgroPacha,Sin evento,8.3009,7.0365,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-16,GFS,Sin evento,7.5251,6.4902,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-16,AgroPacha,Sin evento,7.5251,7.12,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-17,GFS,Sin evento,6.9821,6.9835,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-17,AgroPacha,Sin evento,6.9821,7.4209,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-18,GFS,Sin evento,7.8509,8.6003,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-18,AgroPacha,Sin evento,7.8509,8.0547,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-19,GFS,Sin evento,6.5258,6.2604,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-19,AgroPacha,Sin evento,6.5258,6.4522,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-20,GFS,Sin evento,7.999,6.6184,04:00,01:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-20,AgroPacha,Sin evento,7.999,7.4096,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-21,GFS,Sin evento,8.3841,5.912,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-21,AgroPacha,Sin evento,8.3841,7.7266,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-23,GFS,Sin evento,6.5146,7.5788,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-23,AgroPacha,Sin evento,6.5146,7.1694,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-24,GFS,Sin evento,6.5237,6.0676,04:00,04:00
+Huaraz,Localidad,3210,1.7,junio,2024-06-24,AgroPacha,Sin evento,6.5237,7.1621,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-15,GFS,Sin evento,1.7112,5.442,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-15,AgroPacha,Sin evento,1.7112,1.1514,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-16,GFS,Sin evento,1.1701,4.7713,01:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-16,AgroPacha,Sin evento,1.1701,1.1093,01:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-17,GFS,Sin evento,0.4835,5.2572,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-17,AgroPacha,Sin evento,0.4835,1.2162,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-18,GFS,Sin evento,0.341,6.753,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-18,AgroPacha,Sin evento,0.341,2.1146,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-19,GFS,Omitida,-1.174,4.5911,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-19,AgroPacha,Omitida,-1.174,0.9363,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-20,GFS,Omitida,-0.3155,4.8112,04:00,01:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-20,AgroPacha,Omitida,-0.3155,1.4265,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-21,GFS,Sin evento,0.1474,4.0091,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-21,AgroPacha,Sin evento,0.1474,1.9802,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-23,GFS,Sin evento,2.112,5.3607,01:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-23,AgroPacha,Sin evento,2.112,1.4701,01:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-24,GFS,Sin evento,1.3755,3.9212,04:00,04:00
+Huaraz,Zona alta,4434,9.1,junio,2024-06-24,AgroPacha,Sin evento,1.3755,1.7732,04:00,01:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-15,GFS,Sin evento,11.151,2.737,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-15,AgroPacha,Sin evento,11.151,11.4575,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-16,GFS,Sin evento,10.4226,2.8711,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-16,AgroPacha,Sin evento,10.4226,11.8638,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-17,GFS,Sin evento,13.1239,2.4938,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-17,AgroPacha,Sin evento,13.1239,11.6696,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-18,GFS,Sin evento,11.8047,2.4244,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-18,AgroPacha,Sin evento,11.8047,11.6562,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-19,GFS,Sin evento,11.7803,1.4813,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-19,AgroPacha,Sin evento,11.7803,10.7549,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-20,GFS,Sin evento,12.3155,2.1614,01:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-20,AgroPacha,Sin evento,12.3155,11.3385,01:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-21,GFS,Sin evento,13.2335,0.6769,01:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-21,AgroPacha,Sin evento,13.2335,11.088,01:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-23,GFS,Sin evento,10.1917,0.8835,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-23,AgroPacha,Sin evento,10.1917,10.6473,04:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-24,GFS,Sin evento,11.576,1.4271,01:00,04:00
+Carhuaz,Localidad,2824,1.6,junio,2024-06-24,AgroPacha,Sin evento,11.576,10.9933,01:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-15,GFS,Sin evento,2.7949,5.9621,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-15,AgroPacha,Sin evento,2.7949,3.2678,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-16,GFS,Sin evento,2.8401,6.2337,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-16,AgroPacha,Sin evento,2.8401,3.8153,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-17,GFS,Sin evento,3.4954,5.79,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-17,AgroPacha,Sin evento,3.4954,3.6093,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-18,GFS,Sin evento,3.1543,5.9392,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-18,AgroPacha,Sin evento,3.1543,3.7491,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-19,GFS,Sin evento,2.1283,4.7412,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-19,AgroPacha,Sin evento,2.1283,2.7369,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-20,GFS,Sin evento,2.8572,5.7885,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-20,AgroPacha,Sin evento,2.8572,3.4042,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-21,GFS,Sin evento,4.229,4.2987,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-21,AgroPacha,Sin evento,4.229,3.4696,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-23,GFS,Sin evento,3.108,4.7219,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-23,AgroPacha,Sin evento,3.108,2.8885,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-24,GFS,Sin evento,3.8603,5.3106,04:00,04:00
+Carhuaz,Zona alta,4002,8.2,junio,2024-06-24,AgroPacha,Sin evento,3.8603,3.6984,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-15,GFS,Sin evento,10.6107,5.8267,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-15,AgroPacha,Sin evento,10.6107,11.1216,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-16,GFS,Sin evento,11.2909,6.6029,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-16,AgroPacha,Sin evento,11.2909,11.3751,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-17,GFS,Sin evento,11.8736,6.3544,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-17,AgroPacha,Sin evento,11.8736,11.2537,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-18,GFS,Sin evento,11.9341,5.6385,01:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-18,AgroPacha,Sin evento,11.9341,11.1192,01:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-19,GFS,Sin evento,12.1946,5.1152,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-19,AgroPacha,Sin evento,12.1946,10.4531,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-20,GFS,Sin evento,11.9414,5.9665,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-20,AgroPacha,Sin evento,11.9414,10.9735,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-21,GFS,Sin evento,10.6488,4.22,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-21,AgroPacha,Sin evento,10.6488,10.7075,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-23,GFS,Sin evento,10.5377,4.8196,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-23,AgroPacha,Sin evento,10.5377,10.6002,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-24,GFS,Sin evento,10.5009,5.897,04:00,04:00
+Yungay,Localidad,2952,1.3,junio,2024-06-24,AgroPacha,Sin evento,10.5009,11.0229,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-15,GFS,Sin evento,2.4157,5.0838,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-15,AgroPacha,Sin evento,2.4157,2.8032,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-16,GFS,Sin evento,3.6715,5.8105,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-16,AgroPacha,Sin evento,3.6715,3.6716,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-17,GFS,Sin evento,1.9116,5.8555,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-17,AgroPacha,Sin evento,1.9116,3.6328,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-18,GFS,Sin evento,1.5006,5.3465,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-18,AgroPacha,Sin evento,1.5006,3.0233,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-19,GFS,Sin evento,0.9118,4.9677,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-19,AgroPacha,Sin evento,0.9118,2.2608,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-20,GFS,Sin evento,1.5997,5.3014,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-20,AgroPacha,Sin evento,1.5997,2.2835,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-21,GFS,Sin evento,3.8291,3.841,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-21,AgroPacha,Sin evento,3.8291,3.0664,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-23,GFS,Sin evento,2.7214,4.0438,01:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-23,AgroPacha,Sin evento,2.7214,2.2435,01:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-24,GFS,Sin evento,3.6357,5.1795,04:00,04:00
+Yungay,Zona alta,4289,9.6,junio,2024-06-24,AgroPacha,Sin evento,3.6357,3.8578,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-15,GFS,Sin evento,11.1003,6.313,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-15,AgroPacha,Sin evento,11.1003,11.308,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-16,GFS,Sin evento,11.9342,7.512,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-16,AgroPacha,Sin evento,11.9342,11.7182,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-17,GFS,Sin evento,12.0104,7.4446,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-17,AgroPacha,Sin evento,12.0104,11.6715,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-18,GFS,Sin evento,11.9356,6.1965,01:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-18,AgroPacha,Sin evento,11.9356,11.3426,01:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-19,GFS,Sin evento,11.2497,5.9811,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-19,AgroPacha,Sin evento,11.2497,10.8938,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-20,GFS,Sin evento,12.3348,6.6761,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-20,AgroPacha,Sin evento,12.3348,11.165,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-21,GFS,Sin evento,12.8155,5.2403,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-21,AgroPacha,Sin evento,12.8155,11.0389,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-23,GFS,Sin evento,11.1502,5.7953,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-23,AgroPacha,Sin evento,11.1502,10.92,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-24,GFS,Sin evento,10.821,7.6002,04:00,04:00
+Caraz,Localidad,2293,1.0,junio,2024-06-24,AgroPacha,Sin evento,10.821,11.6594,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-15,GFS,Sin evento,1.8982,5.6618,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-15,AgroPacha,Sin evento,1.8982,1.6365,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-16,GFS,Sin evento,1.4549,6.7227,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-16,AgroPacha,Sin evento,1.4549,2.2862,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-17,GFS,Sin evento,1.4396,7.034,04:00,01:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-17,AgroPacha,Sin evento,1.4396,2.4201,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-18,GFS,Sin evento,0.2257,5.8174,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-18,AgroPacha,Sin evento,0.2257,1.9297,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-19,GFS,Sin evento,0.4567,5.6862,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-19,AgroPacha,Sin evento,0.4567,1.3259,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-20,GFS,Sin evento,1.9438,6.1708,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-20,AgroPacha,Sin evento,1.9438,1.1577,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-21,GFS,Sin evento,2.6533,4.7247,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-21,AgroPacha,Sin evento,2.6533,1.9799,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-23,GFS,Sin evento,1.4393,5.111,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-23,AgroPacha,Sin evento,1.4393,1.4227,04:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-24,GFS,Sin evento,1.9354,6.7975,01:00,04:00
+Caraz,Zona alta,4467,9.9,junio,2024-06-24,AgroPacha,Sin evento,1.9354,2.6095,01:00,01:00
+Recuay,Localidad,3533,0.8,junio,2024-06-15,GFS,Sin evento,7.8404,1.5424,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-15,AgroPacha,Sin evento,7.8404,5.8415,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-16,GFS,Sin evento,5.1104,1.2463,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-16,AgroPacha,Sin evento,5.1104,5.9498,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-17,GFS,Sin evento,6.1056,1.8133,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-17,AgroPacha,Sin evento,6.1056,5.8949,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-18,GFS,Sin evento,5.6328,2.3177,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-18,AgroPacha,Sin evento,5.6328,5.6374,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-19,GFS,Sin evento,6.3148,0.6036,01:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-19,AgroPacha,Sin evento,6.3148,4.311,01:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-20,GFS,Sin evento,5.3817,0.6048,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-20,AgroPacha,Sin evento,5.3817,5.0283,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-21,GFS,Sin evento,6.8555,0.6905,01:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-21,AgroPacha,Sin evento,6.8555,5.7606,01:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-23,GFS,Sin evento,5.1329,1.1956,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-23,AgroPacha,Sin evento,5.1329,4.5568,04:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-24,GFS,Sin evento,5.9594,0.7095,01:00,04:00
+Recuay,Localidad,3533,0.8,junio,2024-06-24,AgroPacha,Sin evento,5.9594,5.4693,01:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-15,GFS,Sin evento,0.1666,2.1056,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-15,AgroPacha,Sin evento,0.1666,0.1412,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-16,GFS,Omitida,-0.7409,1.9214,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-16,AgroPacha,Detectada,-0.7409,-0.2887,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-17,GFS,Omitida,-0.1139,2.4694,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-17,AgroPacha,Omitida,-0.1139,0.0248,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-18,GFS,Omitida,-1.5404,2.874,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-18,AgroPacha,Omitida,-1.5404,0.628,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-19,GFS,Omitida,-1.6151,1.1343,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-19,AgroPacha,Detectada,-1.6151,-0.2435,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-20,GFS,Omitida,-1.2459,1.1214,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-20,AgroPacha,Detectada,-1.2459,-0.3476,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-21,GFS,Omitida,-0.6642,1.3377,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-21,AgroPacha,Omitida,-0.6642,0.2776,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-23,GFS,Sin evento,0.3556,1.7307,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-23,AgroPacha,Falsa alarma,0.3556,-0.0436,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-24,GFS,Omitida,-0.7219,1.6685,04:00,04:00
+Recuay,Zona alta,4626,9.3,junio,2024-06-24,AgroPacha,Detectada,-0.7219,-0.1581,04:00,04:00

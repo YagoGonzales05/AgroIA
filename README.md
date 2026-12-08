@@ -1,58 +1,52 @@
-# AgroIA · Pronóstico agrícola para la Cordillera Blanca
+# AgroPacha · Pronóstico por parcela y ruta en la Cordillera Blanca
 
-Proyecto de la Hackathon IA PUCP 2026. El objetivo es que un agricultor de Áncash pueda elegir su zona y consultar en qué horas se espera más frío. El reto consiste en llevar el pronóstico global GFS, de unos 27 km, a una grilla regional de 3 km para estimar temperatura, humedad y viento.
+AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km** de temperatura, humedad relativa y viento. Un agricultor puede guardar parcelas y consultar horas de posible helada. Un guía puede comparar horas de salida en una ruta. Un municipio puede identificar distritos con mayor exposición al frío. Analytics permite explorar errores históricos frente a WRF por hora, zona y elevación.
 
-**Estado del producto** · El frontend y el modelo final están en desarrollo. Este repositorio contiene la estructura de integración y el ejemplo ejecutable de la organización.
+**Integrantes** · Braulio Valdivia, Yago Gonzales y Boris Solano.
 
-| Ficha del equipo | Estado |
-|---|---|
-| Integrantes | Braulio Valdivia, Yago Gonzales, Boris Solano |
-| Video pitch | Pendiente de grabación y enlace |
-| Ejecución del producto final | Pendiente del comando de arranque del frontend y de la conexión al modelo |
+**Video pitch** · Pendiente de publicación.
 
-## Qué va en cada carpeta
+**Producto** · Se ejecuta en local con el servidor Python de este repositorio.
 
-| Ruta | Contenido |
-|---|---|
-| `app/frontend/` | Espacio para la interfaz que está preparando el equipo. |
-| `app/gfs_forecast.py` | Descarga de GFS actual desde Open-Meteo, con caché para reutilizar consultas. |
-| `app/ejemplo_producto.py` | Ejemplo oficial que genera un mapa de temperatura mínima y heladas mediante interpolación y corrección por altura. |
-| `models/` | Pesos del modelo que generó el envío final a Kaggle. Ver [instrucciones de los pesos](models/README.md). |
-| `train/submission_notebook.ipynb` | Entrenamiento ejecutado de E39 y E42 con pesos compartidos. |
-| `data/` | Archivos oficiales descargados en el equipo local. Ver [datos de Kaggle](data/README.md). |
-| `REPORTE_PRODUCTO.md` | [Reporte del producto](REPORTE_PRODUCTO.md) con las seis preguntas de la plantilla. |
+## Ejecutar la web
 
-## Probar hoy el ejemplo de la organización
+1. Desde la raíz del repositorio, crea un entorno con Python 3.14 e instala las dependencias. Estos comandos son para PowerShell.
 
-Desde la raíz del repositorio, en Windows con Python instalado, abre una terminal y ejecuta cada línea por separado.
+   ```powershell
+   py -3.14 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy requests matplotlib
-```
+   En Linux, usa `python3.14 -m venv .venv` y `.venv/bin/python` para los comandos siguientes. PyTorch usa CUDA si está disponible y CPU en los demás equipos.
 
-Descarga el ZIP desde la pestaña [Data de la competencia en Kaggle](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data). Para este ejemplo basta con extraer `static.npz` y colocarlo directamente en `data/static.npz`. Con conexión a Internet, ejecuta lo siguiente.
+2. Descarga los pesos de **401,23 MB** y guarda el archivo como `models/modelo.pt`. El programa verifica su SHA-256 antes de cargarlo. [Descargar modelo de Google Drive](https://drive.google.com/file/d/1Oa-JgwITadUToMymCf5voXQYFVRflGz0/view?usp=sharing) · [Guía de pesos y huella digital](models/README.md).
+
+3. Coloca los archivos oficiales en `data/`. El pronóstico necesita `static.npz`. Analytics y el historial de parcelas también leen `train.npz` para comparar con WRF. [Datos oficiales de Kaggle](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data) · [Estructura de la carpeta](data/README.md).
+
+4. Inicia el servidor y abre la dirección local. La primera consulta de pronóstico necesita acceso a Open-Meteo y tiempo para ejecutar el ensamble. [Abrir AgroPacha](http://127.0.0.1:4173/).
+
+   ```powershell
+   .\.venv\Scripts\python.exe app/frontend/serve.py
+   ```
+
+Para generar el mapa de heladas de las próximas 24 horas con los mismos pesos y la misma caché, ejecuta el ejemplo. El mapa queda en `app/salidas/alerta_heladas.png`.
 
 ```powershell
 .\.venv\Scripts\python.exe app/ejemplo_producto.py
 ```
 
-En macOS o Linux, crea el entorno con `python3 -m venv .venv` y usa `.venv/bin/python` en los otros dos comandos. El ejemplo consulta el GFS y guarda el mapa en `app/salidas/alerta_heladas.png`.
+La interfaz y el pronóstico funcionan sin claves de API. Para habilitar el dictado y la síntesis de voz opcionales, instala `app/frontend/requirements-voice.txt` en el mismo entorno y ejecuta `python -m app.frontend.voice_api` para descargar los modelos de voz. [Funciones y configuración del producto](app/frontend/README.md).
+
+## Del GFS al pronóstico de AgroPacha
+
+El servidor obtiene de Open-Meteo la grilla GFS de 17 × 13 en UTC. Para cada hora objetivo `t` usa las **nueve posiciones** `−6, −3, −2, −1, 0, +1, +2, +3, +6` horas, con GFS(t) en la posición central. Prepara medias centradas de 24 y 72 horas, la anomalía respecto de la media de 72 horas y la media de las últimas 168 horas disponibles dentro de esa ventana de calendario. Los campos de relieve, los parámetros de normalización y los pesos del ensamble permiten generar las cuatro variables sobre 70 × 35 celdas.
+
+Cada descarga incluye hasta 168 horas previas y solicita hasta 384 horas futuras. La caché del GFS se reutiliza durante **6 horas**. La predicción regional también se guarda en disco y se reutiliza mientras coincidan la entrada, la grilla y el modelo. Si falla una actualización, el servidor puede utilizar la última descarga que todavía cubra horas futuras.
 
 ## Reproducir el entrenamiento en Kaggle
 
-1. Importa [el notebook de entrenamiento](train/submission_notebook.ipynb) en Kaggle.
-2. Adjunta los datos oficiales de **Hackathon IA PUCP 2026** y selecciona **GPU T4 ×2**.
-3. Ejecuta **Save & Run All**. En **Output** aparecen `submission.csv` y `modelo.pt`. El entrenamiento usa las **2 935 horas oficiales**, semillas fijadas en el código y cuatro bloques temporales para ajustar las combinaciones. La ejecución guardada tomó aproximadamente **10 h 58 min**.
+1. Importa el notebook ejecutado con sus salidas guardadas. [Abrir `train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
+2. Adjunta los cuatro archivos oficiales de la competencia, selecciona **GPU T4 ×2** y ejecuta **Save & Run All**. El notebook fija las semillas, ajusta las combinaciones con bloques temporales y entrena los modelos finales con las **2 935 horas**. Los modelos comunes de E39 y E42 se entrenan una vez.
+3. En **Output** encontrarás `submission.csv` con **646 800 filas** y `modelo.pt`. La ejecución guardada tomó aproximadamente **10 h 58 min**. El notebook también acepta la ruta de los archivos oficiales mediante `AGROPACHA_DATA_DIR`. Open-Meteo se usa exclusivamente en el producto.
 
-El notebook detecta la carpeta oficial en Kaggle. También admite indicar la carpeta que contiene los cuatro archivos oficiales mediante `AGROPACHA_DATA_DIR`. Consulta el formato y el destino local del modelo en [la guía de pesos](models/README.md).
-
-Los pesos de esta corrida están disponibles para cualquier persona con el enlace. Guarda el archivo descargado como `models/modelo.pt`. [Descargar modelo.pt de Google Drive (401,23 MB)](https://drive.google.com/file/d/1Oa-JgwITadUToMymCf5voXQYFVRflGz0/view?usp=sharing)
-
-## Integración para la entrega final
-
-- **Producto.** Cargar desde la aplicación los mismos pesos y aplicar el preprocesamiento del notebook a los datos actuales de GFS. La descarga de Open-Meteo se usa solo en el producto. Reutilizar la caché y actualizarla cada 1 a 6 horas.
-- **Instalación.** Actualizar `requirements.txt` con las versiones usadas, añadir el comando real para iniciar la aplicación y probarlo desde una copia limpia. Configurar mediante variables de entorno cualquier clave que necesite el producto.
-- **Presentación.** Completar el reporte con los resultados medidos, añadir los integrantes y enlazar el pitch de hasta cinco minutos.
-
-El entregable B es la [URL pública de AgroIA](https://github.com/YagoGonzales05/AgroIA). El cierre indicado por la organización es el martes 8 de diciembre de 2026 a las 23:59, hora de Lima. [Convocatoria de la hackathon](https://luma.com/rdg0awcq)
+La mezcla histórica E39 + E42 al 50/50 obtuvo **0.51177** en el leaderboard público. El reporte distingue esa puntuación de las métricas locales y de la corrida empaquetada con modelos compartidos. [Reporte del producto](REPORTE_PRODUCTO.md).

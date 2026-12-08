@@ -1,0 +1,111 @@
+/* Shared stationery for the tools. Each workspace supplies an accent for its content. */
+:where(body[data-view]:not([data-view="inicio"])) {
+  --tool-accent: #396147;
+  --tool-ink: #263031;
+  --tool-caption: #506066;
+  --tool-border: #cbd0c6;
+  --tool-white: #fffefa;
+}
+body[data-view="explorador"] { --tool-accent: #205b79; }
+body[data-view="heladas"] { --tool-accent: #45568d; }
+body[data-view="analytics"] { --tool-accent: #864929; }
+
+body[data-view]:not([data-view="inicio"]) .site-footer {
+  color-scheme: light;
+  background: #f8f8f2;
+  color: var(--tool-ink);
+  border-color: #ccd0c6;
+}
+body[data-view]:not([data-view="inicio"]) .site-footer { border-top: 1px solid var(--tool-border); }
+body[data-view]:not([data-view="inicio"]) .footer-inner { color: #545c56; }
+body[data-view]:not([data-view="inicio"]) .site-footer .brand { color: #222e29; }
+body[data-view]:not([data-view="inicio"]) .site-footer .brand-ai { color: #52644b; }
+body[data-view]:not([data-view="inicio"]) .site-footer .quiet-button {
+  color: #36433e; background: #fffef8; border-color: #aab5a7;
+}
+body[data-view]:not([data-view="inicio"]) .site-footer .quiet-button:hover { background: #e7eadf; }
+
+body:is([data-view="explorador"],[data-view="heladas"],[data-view="analytics"]) #contenido {
+  background: var(--paper); color: var(--tool-ink);
+}
+:is(#explorador,#heladas,#analytics) .eyebrow { color: var(--tool-accent); }
+:is(#explorador,#heladas,#analytics) .section-head p:not(.eyebrow),
+:is(#explorador,#heladas) .section-head :is(.place-select,label) { color: var(--tool-caption); }
+:is(#explorador,#heladas) .section-head :is(select,input) {
+  color-scheme: light; background-color: var(--tool-white); color: var(--tool-ink); border-color: #aab6b4;
+}
+:is(#explorador,#heladas) .section-head .select-control::after { border-color: #50616a; }
+#explorador .section-head .quiet-button {
+  background: #e2ebed; border-color: #a3b8be; color: #244c61;
+}
+#explorador .section-head .quiet-button:hover { background: #cfdee4; }
+#explorador #community-search::placeholder { color: #66747a; }
+#explorador .forecast-status { background: #e1ecf0; color: #244c60; border-color: #aec5d0; }
+#explorador .forecast-status[data-error] { background: #f8e8db; color: #763e25; border-color: #d2ac92; }
+
+/* Blue-black instruments keep the relief, legend and plotted observations legible. */
+#explorador .dashboard {
+  --ink: #eff6f9; --muted: #c4d1db; --line: #405567;
+  --mint: #b4e0f0; --mint-bright: #87c6e2; --panel: #203342;
+  color: var(--ink);
+}
+#explorador .map-panel { background: #182a38; border-color: #455a67; }
+#explorador .map-instrument-title { background: #263d4d; border-color: #50616c; }
+#explorador .map-instrument-title span { color: #d4e0e8; }
+#explorador .map-toolbar, #explorador .timeline { background: #192e3b; }
+#explorador .map-toolbar button:not([aria-pressed="true"]) { color: #d3dfe6; }
+#explorador .map-toolbar button:hover { background: #365164; }
+#explorador :is(.map-toolbar,.map-perspective) button[aria-pressed="true"] { background: #badeee; color: #183446; }
+#explorador .map-provenance { background: #263e4b; border-color: #425c66; }
+#explorador #map-source { color: #f1d598; }
+#explorador .conditions { background: linear-gradient(145deg,#294555,#182a3b 72%); border-color: #425a68; border-top-color: #8ecada; }
+#explorador .cold-reading { background: #263f50; border-color: #537082; }
+#explorador .cold-reading[data-cold="true"] { background: #304866; border-color: #8ab2d1; }
+#explorador :is(.play-button,.step-button) { background: #304858; color: #d7edf7; }
+#explorador .map-day select, #explorador #playback-speed { background-color: #243844; }
+
+/* Pale periwinkle marks cold exposure; the ochre card holds the actions for the field. */
+#heladas .frost-panel {
+  --muted: #4d5c76; --line: #c0cbdc; --mint: #324574;
+  background: #e4eaf3; border-color: #b7c4d7;
+}
+#heladas .frost-panel > div:nth-child(2) strong { color: #885023; }
+#heladas .frost-lab .panel { color: #edf1f9; background: #242f47; border-color: #445570; }
+#heladas .frost-lab .chart-heading span { color: #c2ccde; }
+#heladas .frost-action { background: #f7efdc; color: #423323; border-color: #d6c6a9; }
+#heladas .frost-action :is(p,ul) { color: #5b4f40; }
+#heladas .frost-action .quiet-button { background: #69482c; border-color: #69482c; color: #fff8ed; }
+#heladas .frost-action .quiet-button:hover { background: #4e3522; }
+.territory[data-view="heladas"] .territory-copy { background: #e8e1d1; color: #3e3430; border-color: #cdc2ac; }
+.territory[data-view="heladas"] .eyebrow { color: #745234; }
+.territory[data-view="heladas"] h2 em { color: #76523f; }
+.territory[data-view="heladas"] p:not(.eyebrow) { color: #584e43; }
+.territory[data-view="heladas"] .quiet-button { background: #f8f4e9; color: #503d2d; border-color: #baa990; }
+
+/* Validation reads like a printed report above its dark scientific plots. */
+#analytics { background: transparent; box-shadow: none; }
+#analytics .research-status { background: #f4e7d8; border-color: #c6a78a; color: #754623; }
+#analytics .analytics-controls { background: var(--tool-white); border-color: var(--tool-border); }
+#analytics .analytics-controls label { color: #4d565a; }
+#analytics .analytics-controls select { color-scheme: light; background: #f7f7f2; border-color: #b4bdba; color: #283238; }
+#analytics #analytics-status { color: #4d595e; }
+#analytics .analytics-kpis { background: var(--tool-white); border-color: #c8c8bd; }
+#analytics .analytics-kpis article { border-color: #d6d5ca; }
+#analytics .analytics-kpis strong { color: #283642; }
+#analytics .analytics-kpis span { color: #535d60; }
+#analytics .analytics-kpis article:first-child { background: #784828; }
+#analytics .analytics-kpis article:first-child strong { color: #fff6d8; }
+#analytics .analytics-kpis article:first-child span { color: #f9e7d3; }
+#analytics :is(.analytics-workbench,.analytics-detail) { color: #e8f1f6; }
+#analytics .comparison-bars meter { accent-color: #e5b781; }
+
+/* Forecast keeps its field-green selection, with an ochre work plan. */
+#planner .planner-notes { background: #f1e8d4; border-color: #d1c5ae; }
+#planner .planner-notes :is(h3,label,p) { color: #5a4935; }
+#planner .planner-notes select { border-color: #bbad92; color: #463a2d; background-color: #fffbf1; }
+#planner .planner-notes .quiet-button { border-color: #b9a588; color: #5a452b; }
+#planner .planner-notes .quiet-button:hover { background: #e6d9c1; }
+
+body[data-view]:not([data-view="inicio"]):not([data-view="voz"]) #contenido :focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid #315da0; outline-offset: 2px; box-shadow: 0 0 0 2px #fff9;
+}

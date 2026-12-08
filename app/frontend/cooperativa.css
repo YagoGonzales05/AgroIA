@@ -1,0 +1,48 @@
+body[data-view="cooperativa"] #contenido { background:#f1f1e9; color:#203732; color-scheme:light; }
+body[data-view="cooperativa"] #site-source { display:none; }
+#cooperativa { padding-bottom:4rem; }
+.coop-cover { border-radius:18px; padding:clamp(28px,4.2vw,65px); background:linear-gradient(85deg,#122c2a 8%,#173b36eb 40%,#18332f30 90%),url('assets/cordillera.webp') center 57%/cover; color:#fffaf0; }
+.coop-cover h2 { font:500 clamp(34px,4.7vw,72px)/1.05 var(--body); letter-spacing:-.055em; margin:.22em 0; }
+.coop-cover p:first-child { font:600 .82rem var(--mono); color:#d8e9bc; }
+.coop-cover p:last-child { max-width:45ch; line-height:1.5; }
+.coop-toolbar { display:flex; align-items:end; gap:16px; flex-wrap:wrap; padding:20px 0 14px; }
+.coop-toolbar label { color:#4b5c54; font-size:.8rem; font-weight:600; display:grid; gap:5px; }
+.coop-toolbar select,#coop-clear,#coop-retry { color:#29443d; background:#fffef8; border:1px solid #bdc8be; border-radius:8px; padding:9px 12px; font:600 .9rem var(--body); }
+#coop-status,.coop-case-head p,.coop-panel>p,.coop-reference small { font-size:.86rem; line-height:1.45; }
+#coop-status { color:#526458; margin-bottom:16px; }
+.coop-grid { display:grid; grid-template-columns:minmax(200px,.8fr) minmax(0,2fr); gap:16px; }
+.coop-reference,.coop-panel { padding:clamp(17px,2.1vw,29px); border:1px solid #ccd2c7; border-radius:14px; background:#fffef9; }
+.coop-reference { background:#e4ece8; display:flex; flex-direction:column; align-items:start; }
+#cooperativa h3 { font:600 clamp(17px,1.4vw,23px)/1.2 var(--body); letter-spacing:-.035em; }
+#coop-total { font:500 clamp(48px,5vw,78px)/1.05 var(--body); letter-spacing:-.07em; color:#285765; }
+.coop-strip { display:flex; width:100%; gap:3px; margin:14px 0 8px; }
+.coop-strip i { flex:1; height:8px; border-radius:2px; background:#c3d0c8; }
+.coop-strip .cold { background:#437888; }
+.coop-panel>p,.coop-case-head p { margin:5px 0 12px; color:#56675c; }
+#coop-matrix,.coop-scroll { overflow-x:auto; }
+#cooperativa table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+#cooperativa th,#cooperativa td { padding:9px 7px; text-align:left; }
+#cooperativa thead th { font-size:.77rem; color:#526458; border-bottom:1px solid #d9dfd4; font-weight:600; }
+#coop-matrix th, #coop-matrix td { border-bottom:1px solid #dce4dc; }
+#coop-matrix thead th { background:#e4ece8; color:#35544c; }
+#coop-matrix thead th:not(:first-child) { text-align:center; }
+#coop-matrix tbody th { position:static; background:#f2f5ee; color:#344d46; }
+#coop-matrix td button { border-radius:7px; min-width:44px; width:100%; padding:9px; font-weight:650; }
+#cooperativa .hit { background:#dbebe0; color:#22513d; }
+#cooperativa .miss { background:#fae3da; color:#803c2d; }
+#cooperativa .false { background:#f8eccc; color:#705322; }
+#cooperativa .quiet { background:#eaf0ee; color:#435754; }
+#coop-matrix button[aria-pressed="true"] { outline:2px solid currentColor; outline-offset:1px; }
+.coop-cases { margin-top:16px; }
+.coop-case-head { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:8px; }
+.coop-scroll { max-height:340px; }
+.coop-scroll th { position:sticky; top:0; background:#fffef9; }
+.coop-scroll td { border-bottom:1px solid #e5e9df; font-size:.88rem; white-space:nowrap; }
+.coop-date { background:transparent; color:#275966; padding:4px; text-decoration:underline; text-underline-offset:3px; }
+.coop-label { display:inline-block; border-radius:5px; padding:3px 7px; }
+#coop-case { background:#edf2f0; border-left:3px solid #557e82; padding:16px; margin-top:12px; }
+#coop-case p,.coop-method p { margin-top:5px; line-height:1.55; }
+.coop-method { padding:15px 0; color:#4b5b51; }
+.coop-method summary { cursor:pointer; font-weight:600; }
+@media (max-width:800px) { .coop-grid { grid-template-columns:1fr; } }
+@media (max-width:520px) { .coop-toolbar { gap:8px; } .coop-toolbar select { max-width:100%; } #coop-matrix td button { min-width:30px; } #cooperativa th,#cooperativa td { padding:7px 4px; } }

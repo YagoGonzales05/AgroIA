@@ -1,0 +1,79 @@
+/* Illustrated readings shared by Climate and the daily planner. */
+.weather-symbol { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.wx-cloud { fill: #f2f6fb; stroke: #698999; }
+.wx-sun { fill: #ffe5a2; stroke: #b57a15; }
+.wx-rain { stroke: #3979b8; stroke-width: 3.4; }
+.wx-moon { fill: #fff0ba; stroke: #9a843e; }
+.wx-ice { stroke: #4187ac; }
+.wx-wind { stroke: #398675; }
+.wx-drop { fill: #dfeeff; stroke: #4381a3; }
+.wx-thermal { fill: #fff5df; stroke: #a67b36; }
+.wx-temp-line { stroke: #c68035; fill: #c68035; }
+.climate-condition, .hour-condition { display: grid; justify-items: center; gap: 2px; }
+.climate-condition { color: #deeae3; min-width: 52px; font-size: 12px; }
+.climate-condition .weather-symbol { width: 50px; height: 50px; }
+.climate-condition .wx-wind, .climate-condition .wx-ice { stroke: #a2d7d4; }
+.climate-condition .wx-rain { stroke: #91caff; }
+#planner { --daily-line: #c7d3c2; --daily-shadow: 0 12px 35px #1238190a; }
+#planner .section-head { align-items: end; margin-bottom: 12px; }
+#planner .daily-place { display: grid; grid-template-columns: auto; font-size: 12px; gap: 4px; }
+#planner .daily-place select { appearance: auto; min-height: 38px; border-radius: 8px; padding: 5px 9px; }
+#planner .planner-source { display: block; font-size: .85rem; line-height: 1.45; color: #465c4b; margin: 0 0 16px; }
+#planner .planner-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(6px,1vw,14px); overflow-x: auto; padding-block: 4px 8px; scrollbar-width: thin; scrollbar-color: #90ac92 transparent; }
+#planner .forecast-day-card { min-width: 0; position: relative; display: grid; justify-items: center; align-content: start; border-radius: 18px; color: #243d31; background: #f7f9f2; border: 1px solid var(--daily-line); padding: 15px 6px 16px; gap: 0; text-align: center; transition: transform .15s,background .15s; }
+#planner .forecast-day-card:hover { transform: translateY(-2px); background: #fffef8; }
+#planner .forecast-day-card[aria-pressed="true"] { background: linear-gradient(155deg,#286a4b,#174c3b); border-color: #205a42; color: #fbfff6; }
+#planner .forecast-day-card b { font-size: clamp(14px,1.3vw,18px); text-transform: capitalize; }
+#planner .forecast-day-card span { font-size: 12px; }
+#planner .forecast-day-card small { font-size: 10px; opacity: .9; }
+#planner .forecast-day-card strong { font-weight: 650; letter-spacing: -.045em; font-size: clamp(17px,1.7vw,25px); line-height: 1.35; }
+.forecast-day-card .weather-symbol { width: 43px; height: 43px; margin: 9px 0 1px; }
+.forecast-day-card .day-condition { margin-bottom: 8px; }
+.forecast-day-card[aria-pressed=true] .wx-sun { fill: #f4d483; stroke: #fce39e; }
+.forecast-day-card[aria-pressed=true] .wx-wind, .forecast-day-card[aria-pressed=true] .wx-ice { stroke: #ade9db; }
+.forecast-day-card[aria-pressed=true] .wx-rain { stroke: #9cd4ff; }
+#planner .day-instruments { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(225px,1fr); gap: 16px; margin-top: 14px; }
+.weather-detail, .rose-detail { min-width: 0; border-radius: 18px; border: 1px solid var(--daily-line); box-shadow: var(--daily-shadow); background: #f9fbf5; padding: clamp(16px,2.1vw,29px); }
+.weather-detail header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.day-instruments h3 { margin: 0; font-size: clamp(19px,1.75vw,26px); font-weight: 620; letter-spacing: -.04em; }
+#planner-clock-time { color: #1c543e; font-size: 14px; font-weight: 650; padding: 5px 9px; border: 1px solid #bfd0bb; border-radius: 20px; white-space: nowrap; }
+.hour-highlights { display: flex; align-items: center; flex-wrap: wrap; column-gap: clamp(20px,3vw,58px); row-gap: 10px; margin: 16px 0; }
+.hour-condition .weather-symbol { width: clamp(42px,5vw,65px); height: clamp(42px,5vw,65px); }
+.hour-condition span { font-size: 13px; color: #35533d; }
+.hour-highlights dl { display: flex; flex-wrap: wrap; gap: clamp(12px,2.2vw,34px); }
+.hour-highlights dt { font-size: 12px; color: #516954; }
+.hour-highlights dd { font-weight: 600; font-size: clamp(17px,1.9vw,29px); letter-spacing: -.055em; }
+.planner-curve svg { display: block; width: 100%; height: clamp(90px,8vw,118px); overflow: visible; }
+.planner-curve text, #planner-rose text { fill: #52675c; font: 11px var(--body); }
+.temp-rule { stroke: #b9c7b7; stroke-width: .8px; stroke-dasharray: 3 4; }
+.temp-line { fill: none; stroke: #4b8566; stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.temp-point { stroke: #225f43; stroke-width: 2px; fill: #e6eeb1; }
+.clock-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-top: 10px; }
+.clock-label span { font-weight: 400; }
+#planner-clock { accent-color: #377455; height: 22px; }
+.rose-detail { position: relative; display: grid; justify-items: center; text-align: center; align-content: start; gap: 2px; }
+.rose-detail > p { font-size: 13px; }
+#planner-rose svg { width: min(100%,175px); display: block; margin: auto; }
+#planner-rose { width: 100%; }
+.rose-ring { stroke: #c6d3c4; stroke-width: 1; fill: none; }
+.rose-axis { stroke: #d4ddd0; stroke-width: .8; }
+#planner-wind-summary { font-size: 13px; color: #35533f; }
+.rose-legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 11px; margin: 5px 0; color: #475e4b; }
+.rose-legend span::before { content: ''; width: 8px; height: 8px; display: inline-block; background: #8abca0; margin-right: 4px; border-radius: 2px; }
+.rose-legend span:nth-child(2)::before { background: #47956b; }
+.rose-legend span:last-child::before { background: #daba4d; }
+#planner-wind-scale { font-size: 11px; color: #546854; }
+@media (max-width: 760px) {
+  #planner .planner-days { grid-template-columns: repeat(7,minmax(85px,1fr)); scroll-snap-type: x proximity; }
+  .forecast-day-card { scroll-snap-align: start; }
+  #planner .section-head { align-items: start; }
+  #planner .day-instruments { grid-template-columns: minmax(0,1fr); }
+  .hour-highlights { column-gap: 15px; }
+  .hour-highlights dl { gap: 13px; }
+  .weather-detail, .rose-detail { padding: 15px; }
+  #planner-rose svg { max-height: 165px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #planner .forecast-day-card { transition: none; }
+  #planner .forecast-day-card:hover { transform: none; }
+}

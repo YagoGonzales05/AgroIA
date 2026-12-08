@@ -1,0 +1,48 @@
+/* Shared model story on the landing page and its own route. */
+#modelo.model-feature {
+  background: var(--paper, #ebede2);
+  color: #25353a;
+  color-scheme: light;
+  padding-block: clamp(44px,6.5vw,100px);
+}
+body[data-view="modelo"] #contenido { background: var(--paper, #ebede2); }
+.model-feature-inner {
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: clamp(35px,6vw,98px);
+  align-items: center;
+}
+.model-copy .eyebrow { color: #536a70; }
+.model-copy h2 { font: 500 clamp(43px,4.7vw,77px)/.99 var(--body); letter-spacing: -.07em; margin: 16px 0 20px; }
+.model-copy h2 em { color: #45656b; font: italic 400 1em var(--editorial); }
+.model-lede, .model-disclosures p { color: #42555a; line-height: 1.6; max-width: 48ch; }
+.model-disclosures { margin-top: 22px; border-bottom: 1px solid #adbcb6; }
+.model-disclosures details { border-top: 1px solid #adbcb6; }
+.model-disclosures summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 1px; color: #263e42; font-weight: 610; font-size: 15px; }
+.model-disclosures summary::-webkit-details-marker { display: none; }
+.model-disclosures summary::after { content: '+'; font: 20px/1 var(--mono); color: #48666d; }
+.model-disclosures details[open] summary::after { content: '−'; }
+.model-disclosures p { font-size: 14px; padding-bottom: 15px; }
+.model-feature :is(summary,a):focus-visible { outline: 3px solid #2371a0; outline-offset: 2px; }
+.model-figure { margin: 0; background: #fafaf3; padding: clamp(12px,1.5vw,22px); border: 1px solid #becbc4; border-radius: 14px; overflow: hidden; }
+.model-figure figcaption, .model-sources, .model-map-guide { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.model-figure figcaption { margin-bottom: 12px; color: #334d54; }
+.model-figure figcaption strong { font-size: clamp(17px,1.5vw,22px); letter-spacing: -.035em; }
+.model-figure figcaption span, .model-map-guide { font: 11px/1.55 var(--mono); color: #496168; }
+.model-map { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 900 / 580; border-radius: 5px; background: #70929c; --split:45%; }
+.model-map > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.model-fine { clip-path: inset(0 0 0 var(--split)); }
+.model-map-places span { position: absolute; display: flex; align-items: center; gap: 3px; color: white; font: 600 clamp(10px,.9vw,14px) var(--body); text-shadow: 0 1px 3px #0b2730,0 0 4px #0b2730,0 0 1px black; }
+.model-map-places span::before { content: ''; width: 5px; height: 5px; border: 1px solid #0d2e32; border-radius: 50%; background: white; }
+.model-divider { position: absolute; inset-block: 0; left: var(--split); translate: -50% 0; width: 2px; background: #fffefa; box-shadow: 0 0 4px #1432389c; pointer-events: none; }
+.model-divider i { display: grid; place-items: center; color: #20353a; background: #fffef6; border: 1px solid #b1c0ba; border-radius: 50%; width: 34px; height: 34px; position: absolute; top: 50%; left: 50%; translate: -50% -50%; white-space: pre; font: 700 19px/1 var(--body); box-shadow: 0 2px 8px #20353a44; }
+.model-map input[type="range"] { margin: 0; padding: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: ew-resize; opacity: 0; }
+.model-map:focus-within { outline: 3px solid #20688e; outline-offset: 2px; }
+.model-sources { margin-top: 8px; padding-bottom: 12px; border-bottom: 1px solid #d0d8cd; color: #46616b; font: 12px/1.5 var(--mono); }
+.model-sources b { color: #1f3b45; }
+.model-map-guide { margin-block: 11px 16px; }
+.model-scale { display: inline-flex; align-items: center; gap: 6px; }
+.model-scale i { width: clamp(49px,6vw,100px); height: 5px; background: linear-gradient(90deg,#42467b,#4b6196,#5589a8,#76b5b5,#b6cda7,#ebcd89,#dc9b67,#ba675b); border-radius: 5px; }
+.model-link { display: inline-flex; gap: 10px; font-size: 14px; font-weight: 620; color: #2f515d; border-bottom: 1px solid #94a9a7; }
+.model-link:hover { color: #172e37; border-color: currentColor; }
+@media (max-width:840px) { .model-feature-inner { grid-template-columns: 1fr; gap: 25px; } .model-lede { max-width: 65ch; } }

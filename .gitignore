@@ -23,3 +23,11 @@ kaggle.json
 !models/*.npz
 /models/modelo.pt
 /models/modelo.partial
+
+# Cachés de ejecución y datos derivados públicos del panel histórico
+/results/
+.env.*
+!.env.example
+!app/validation/mayo.npz
+!app/validation/junio.npz
+!app/frontend/assets/cooperativa.csv

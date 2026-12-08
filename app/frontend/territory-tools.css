@@ -1,0 +1,56 @@
+.territory-report { background:#fafaf4; color:#1e3533; border:1px solid #c7d4ca; border-radius:18px; padding:clamp(16px,3vw,32px); margin:28px 0; min-width:0; }
+.territory-report header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.territory-report h3 { margin:0; font-size:clamp(22px,3vw,32px); letter-spacing:-.035em; }
+.territory-report small { color:#49665b; }
+.territory-report p { color:#455c54; margin:12px 0; line-height:1.5; max-width:85ch; }
+.territory-inputs { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin:16px 0; }
+.territory-inputs label { display:grid; gap:4px; font-size:.85rem; color:#34554a; max-width:100%; }
+.territory-inputs :is(button,select,input,a) { border:1px solid #acbdb1; background:#fffef9; color:#234238; border-radius:8px; padding:8px 12px; max-width:100%; }
+.territory-results { overflow:auto; max-height:360px; }
+.territory-results table { width:100%; border-collapse:collapse; color:#243f39; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.territory-results :is(td,th) { text-align:left; white-space:nowrap; padding:9px 12px; border-bottom:1px solid #d4ddd2; }
+.territory-results th { background:#e5ede4; color:#355247; position:sticky; top:0; }
+
+.territory-jump { display:inline-block; margin:10px 0; padding:7px 12px; border:1px solid currentColor; border-radius:24px; color:inherit; background:transparent; }
+.territory-report { scroll-margin-top:90px; }
+.parcel-alert-list { list-style:none; margin:0 0 16px; padding:0; }
+.parcel-alert-list li { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; border-top:1px solid #d4ddd2; padding:14px 0; }
+.parcel-alert-list strong { overflow-wrap:anywhere; }
+.parcel-alert-list span { display:inline-block; margin-left:10px; font-size:.82rem; color:#40574e; }
+.parcel-alert-list .has-alert span { padding:3px 9px; background:#fae3da; color:#803c2d; border-radius:6px; font-weight:650; }
+.parcel-alert-list p { margin:5px 0 0; font-variant-numeric:tabular-nums; }
+.district-layout { display:grid; grid-template-columns:minmax(260px,1fr) minmax(0,2.5fr); gap:20px; align-items:start; }
+.district-figure { margin:0; padding:14px; border:1px solid #d4ddd2; border-radius:12px; color:#355247; background:#f3f5ef; }
+.district-figure figcaption small { display:block; margin-top:4px; }
+.district-map { position:relative; margin:12px auto; width:min(100%, 250px); }
+#district-sketch { display:block; width:100%; height:auto; background:#fffef9; }
+#district-tip { position:absolute; z-index:1; pointer-events:none; max-width:100%; padding:6px 10px; background:#203e49; color:white; border-radius:6px; font-size:.84rem; box-shadow:0 2px 8px #203e4933; }
+.district-scale { display:flex; gap:6px; align-items:center; font-size:.78rem; }
+.district-scale i { flex:1; height:7px; border-radius:4px; background:linear-gradient(to right,hsl(205,42%,89%),hsl(205,42%,29%)); }
+.district-no-data::before { content:''; display:inline-block; width:8px; height:8px; background:#888; margin:0 4px 0 8px; }
+#municipal-result { max-height:600px; }
+@media(max-width:1050px) { .district-layout { grid-template-columns:minmax(0,1fr); } #municipal-result { max-height:360px; } }
+.route-layout { display:grid; grid-template-columns:minmax(195px,.36fr) minmax(0,1fr); gap:clamp(18px,3vw,36px); margin-top:20px; }
+.route-controls { display:flex; flex-direction:column; gap:15px; }
+.route-controls label { display:grid; gap:5px; font-size:.84rem; font-weight:600; }
+.route-controls :is(input,select) { box-sizing:border-box; width:100%; min-width:0; color:#203f37; background:#fffef9; padding:9px; border:1px solid #abbeb4; border-radius:8px; }
+#trail-options { display:grid; gap:5px; }
+#trail-options button { padding:9px 13px; background:#edf1e9; color:#305649; border-radius:7px; text-align:left; }
+#trail-options button[aria-pressed=true] { background:#214c41; color:white; }
+.route-times { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+#mountain summary { cursor:pointer; color:#33584c; font-weight:600; padding:9px 0; }
+.route-view { min-width:0; }
+.route-view h4 { font-size:1.4rem; margin:0; }
+#trail-map { height:clamp(300px,33vw,465px); position:relative; overflow:hidden; border-radius:14px; background:#d9e2d7; }
+#route-sketch,#trail-pins { width:100%; height:100%; position:absolute; inset:0; }
+.trail-pin,.trail-overview,.trail-north { position:absolute; border:1px solid #759c90; border-radius:16px; background:#fffef4; color:#14392d; }
+.trail-pin { transform:translate(-50%,-50%); min-width:25px; min-height:25px; padding:2px 6px; box-shadow:0 2px 4px #1235; font-size:.78rem; }
+.trail-pin[aria-pressed=true] { background:#0b5142; color:white; z-index:1; outline:2px solid #fff; }
+.trail-overview { left:9px; top:9px; padding:5px 11px; }
+.trail-north { right:9px; top:9px; padding:4px 8px; font-size:.8rem; }
+#trail-detail { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+#trail-detail strong { grid-column:1/-1; }
+#trail-detail div { padding:9px 12px; background:#edf2e9; border-radius:9px; }
+#trail-detail :is(small,b) { display:block; }
+.trail-table { margin-top:15px; border-top:1px solid #cbd7cc; }
+@media(max-width:700px) { .route-layout {grid-template-columns:minmax(0,1fr);} #trail-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
