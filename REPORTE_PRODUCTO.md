@@ -16,7 +16,7 @@
 |---|---|
 | Arquitectura | **E36** combina ResUNet, CNN dilatadas multiescala, U-Net con atención, CNN temporales, un operador neuronal de Fourier (FNO), redes para humedad y temperatura y para viento, corrección estadística MOS y árboles LightGBM. **E37** incluye esas familias y añade U-Net con bloques ConvNeXt. **E39 y E42** comparten esas predicciones base y aplican refinadores propios. E42 añade el especialista de sombra. |
 | Parámetros / tamaño de los pesos | La versión compartida configura **23 redes en E36 y 37 en E37**, más el especialista de sombra y dos refinadores. El paquete final de inferencia ocupa **401,23 MB** e incluye las redes, árboles, refinadores y estadísticas. |
-| Score en el leaderboard público | **0.51150** para la corrida final con modelos base compartidos, cuyos pesos usa la web. **0.51177** para la mezcla histórica 50/50 de corridas independientes. |
+| Score en el leaderboard público | **0.51150** para la corrida final con modelos base compartidos, cuyos pesos usa la web. |
 | Score en la validación local | En las predicciones históricas fuera de muestra de la mezcla reconstruida por bloque, el skill frente a climatología fue **0.3551 en mayo** (79 horas evaluadas) y **0.3906 en junio** (72 horas evaluadas). |
 | Tiempo de inferencia para 24 horas y hardware | **25 s** en una **NVIDIA GeForce RTX 4080 Laptop GPU**. Una ejecución en frío de la función de inferencia produjo 24 mapas horarios a partir del GFS en caché con 168 horas previas. La medición incluye la carga del paquete y excluye la descarga, el arranque de Python y el renderizado. El entrenamiento se ejecutó con dos T4 en Kaggle. |
 
