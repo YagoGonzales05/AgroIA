@@ -146,8 +146,8 @@ export function initPachaIA(getWeather) {
     } else if (section === sections.cooperativa && /este balance|kay yupaykuna|cuantas madrugadas (?:aqui|hubo aqui)/.test(words)) {
       const field = key => document.getElementById('coop-' + key);
       reply = field('report').hidden ? section.tip : [
-        `En ${field('place').value}, ${field('sector').value.toLowerCase()}, WRF registra ${field('total').textContent} madrugadas bajo cero ${originalText(field('caption'))} en ${field('fold').value} de 2024. Pulsa una cifra de AgroPacha o GFS para ver las fechas.`,
-        `${field('place').value}, ${inQuechua(field('sector').value)}: WRFchaw ${field('total').textContent} tutakuna 0 °C-pita mas tsiri. AgroPacha utaq GFS yupayta ñitiy.`,
+        `En ${field('place').value}, ${field('sector').value.toLowerCase()}, WRF registra ${field('total').textContent} madrugadas bajo cero ${originalText(field('caption'))} en ${field('fold').value} de 2024. Pulsa una cifra de AgroPacha E50 Final o GFS para ver las fechas.`,
+        `${field('place').value}, ${inQuechua(field('sector').value)}: WRFchaw ${field('total').textContent} tutakuna 0 °C-pita mas tsiri. AgroPacha E50 Final utaq GFS yupayta ñitiy.`,
       ];
     } else if (/^(hola|buenos dias|buenas tardes|buenas noches|rimaykullayki)[!. ]*$/.test(words)) {
       reply = ['Hola, soy PachaIA. ' + section.tip[0], 'PachaIA kaa. ' + section.tip[1]];

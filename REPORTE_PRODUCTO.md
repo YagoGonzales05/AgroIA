@@ -8,7 +8,7 @@
 
 ## 1. ¿Qué modelo o arquitectura usaron?
 
-**¿Qué modelo usamos y qué datos recibe?** La versión entregada combina E39 y E42 al 50/50. Ambas ramas comparten los modelos base de E36 y E37. E39 usa las predicciones originales de E36 y su refinador. E42 incorpora un especialista de humedad y temperatura que considera la sombra del terreno y usa su propio refinador. La entrada incluye nueve horas de GFS alrededor de la hora objetivo, medias de 24, 72 y 168 horas, la anomalía respecto a la media de 72 horas y variables derivadas de la elevación. El ensamble transforma la grilla GFS de 17 × 13 en campos de humedad relativa, temperatura y viento sobre la grilla WRF de 70 × 35.
+**¿Qué modelo usamos y qué datos recibe?** **E50 Final** combina E39 y E42 al 50/50. Ambas ramas comparten los modelos base de E36 y E37. E39 usa las predicciones originales de E36 y su refinador. E42 incorpora un especialista de humedad y temperatura que considera la sombra del terreno y usa su propio refinador. La entrada incluye nueve horas de GFS alrededor de la hora objetivo, medias de 24, 72 y 168 horas, la anomalía respecto a la media de 72 horas y variables derivadas de la elevación. El ensamble transforma la grilla GFS de 17 × 13 en campos de humedad relativa, temperatura y viento sobre la grilla WRF de 70 × 35.
 
 **¿Cómo entrenamos y validamos?** Las redes usan pérdidas basadas en el RMSE normalizado por variable. Según la familia, añaden términos para la rapidez del viento, el punto de rocío o los límites físicos de humedad. Validamos por fechas en cuatro bloques de diez días que empiezan el 15 de marzo, abril, mayo y junio de 2024. Para ajustar los modelos de cada bloque usamos campos WRF de fechas anteriores. En la corrida final se usan las 2 935 horas oficiales.
 
@@ -16,7 +16,7 @@
 |---|---|
 | Arquitectura | **E36** combina ResUNet, CNN dilatadas multiescala, U-Net con atención, CNN temporales, un operador neuronal de Fourier (FNO), redes para humedad y temperatura y para viento, corrección estadística MOS y árboles LightGBM. **E37** incluye esas familias y añade U-Net con bloques ConvNeXt. **E39 y E42** comparten esas predicciones base y aplican refinadores propios. E42 añade el especialista de sombra. |
 | Parámetros / tamaño de los pesos | La versión compartida configura **23 redes en E36 y 37 en E37**, más el especialista de sombra y dos refinadores. El paquete final de inferencia ocupa **401,23 MB** e incluye las redes, árboles, refinadores y estadísticas. |
-| Score en el leaderboard público | **0.51150** para la corrida final con modelos base compartidos, cuyos pesos usa la web. |
+| Score en el leaderboard público | **0.51150** para el envío **Starter-Notebook - E50 Final**, cuyos pesos usa la web. |
 | Score en la validación local | En las predicciones históricas fuera de muestra de la mezcla reconstruida por bloque, el skill frente a climatología fue **0.3551 en mayo** (79 horas evaluadas) y **0.3906 en junio** (72 horas evaluadas). |
 | Tiempo de inferencia para 24 horas y hardware | **25 s** en una **NVIDIA GeForce RTX 4080 Laptop GPU**. Una ejecución en frío de la función de inferencia produjo 24 mapas horarios a partir del GFS en caché con 168 horas previas. La medición incluye la carga del paquete y excluye la descarga, el arranque de Python y el renderizado. El entrenamiento se ejecutó con dos T4 en Kaggle. |
 
@@ -45,9 +45,9 @@
 
 ## 5. ¿Cómo usa el producto la salida de su modelo?
 
-**¿Cómo llega el pronóstico desde GFS hasta cada vista?** El flujo final usa GFS de Open-Meteo con caché, prepara las ventanas temporales y el relieve como en el notebook y carga los pesos de la submission elegida. Cada grilla horaria devuelve humedad, temperatura y viento U y V. La web usa la serie por celda para detectar frío en parcelas, toma muestras a lo largo de rutas según la hora de paso, compara franjas para visitas y agrupa las celdas por distrito. El atlas permite consultar el relieve y explorar el viento. La web carga los pesos publicados de E39 + E42 y calcula la mezcla al 50/50. Comparte con el ejemplo de heladas una caché de seis horas para GFS y reutiliza las predicciones del ensamble.
+**¿Cómo llega el pronóstico desde GFS hasta cada vista?** El flujo final usa GFS de Open-Meteo con caché, prepara las ventanas temporales y el relieve como en el notebook y carga los pesos de la submission elegida. Cada grilla horaria devuelve humedad, temperatura y viento U y V. La web usa la serie por celda para detectar frío en parcelas, toma muestras a lo largo de rutas según la hora de paso, compara franjas para visitas y agrupa las celdas por distrito. El atlas permite consultar el relieve y explorar el viento. La web carga los pesos publicados de E50 Final y calcula la mezcla al 50/50 de E39 y E42. Comparte con el ejemplo de heladas una caché de seis horas para GFS y reutiliza las predicciones del ensamble.
 
-**¿Qué herramientas complementan el pronóstico?** PachaIA explica el pronóstico seleccionado mediante un chat de texto en español y quechua de Áncash–Huailas. Análisis compara GFS interpolado, la mezcla E39 + E42 reconstruida fuera de muestra y WRF en los cortes históricos de mayo y junio de 2024, con filtros de zona y elevación. Cooperativa presenta un balance histórico de heladas con descarga de la base que usa el informe de Power BI.
+**¿Qué herramientas complementan el pronóstico?** PachaIA explica el pronóstico seleccionado mediante un chat de texto en español y quechua de Áncash–Huailas. Análisis compara GFS interpolado, el ensamble de E50 Final reconstruido fuera de muestra y WRF en los cortes históricos de mayo y junio de 2024, con filtros de zona y elevación. Cooperativa presenta un balance histórico de heladas con descarga de la base que usa el informe de Power BI.
 
 ## 6. Limitaciones y próximos pasos
 

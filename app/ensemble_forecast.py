@@ -13,7 +13,7 @@ from app.ensemble_context import build_context, build_windows, weekly_gfs
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "modelo.pt"
 MODEL_SHA = "98cb5b55d29ae2c4b56860f0a00b0e951750d66d61163457d587a3f4667ca108"
-MODEL_VERSION = "AgroPacha E39 + E42 (50/50)"
+MODEL_VERSION = "AgroPacha E50 Final"
 
 
 @lru_cache(maxsize=1)

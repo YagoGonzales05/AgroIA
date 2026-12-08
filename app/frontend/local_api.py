@@ -13,7 +13,7 @@ from app.official_grid import bilinear, load_dynamic, load_static
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA, RESULTS = ROOT / 'data', ROOT / 'results'
-MODELS = {'agropacha': 'AgroPacha E39 + E42 (50/50)', 'gfs': 'GFS interpolado'}
+MODELS = {'agropacha': 'AgroPacha E50 Final', 'gfs': 'GFS interpolado'}
 CHANNELS = {'RH': 0, 'T': 1, 'U': 2, 'V': 3}
 FOLDS = {'mayo', 'junio'}
 FORECAST_LOCK = Lock()

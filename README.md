@@ -39,14 +39,14 @@ La interfaz y el pronóstico funcionan sin claves de API. PachaIA explica el pro
 
 ## Del GFS al pronóstico de AgroPacha
 
-El servidor obtiene de Open-Meteo la grilla GFS de 17 × 13 en UTC. Para cada hora objetivo `t` usa las **nueve posiciones** `−6, −3, −2, −1, 0, +1, +2, +3, +6` horas, con GFS(t) en la posición central. Prepara medias centradas de 24 y 72 horas, la anomalía respecto de la media de 72 horas y la media de las últimas 168 horas disponibles dentro de esa ventana de calendario. Los campos de relieve, los parámetros de normalización y los pesos del ensamble permiten generar las cuatro variables sobre 70 × 35 celdas.
+AgroPacha usa el ensamble **E50 Final**. El servidor obtiene de Open-Meteo la grilla GFS de 17 × 13 en UTC. Para cada hora objetivo `t` usa las **nueve posiciones** `−6, −3, −2, −1, 0, +1, +2, +3, +6` horas, con GFS(t) en la posición central. Prepara medias centradas de 24 y 72 horas, la anomalía respecto de la media de 72 horas y la media de las últimas 168 horas disponibles dentro de esa ventana de calendario. Los campos de relieve, los parámetros de normalización y los pesos del ensamble permiten generar las cuatro variables sobre 70 × 35 celdas.
 
 Cada descarga incluye hasta 168 horas previas y solicita hasta 384 horas futuras. La caché del GFS se reutiliza durante **6 horas**. La predicción regional también se guarda en disco y se reutiliza mientras coincidan la entrada, la grilla y el modelo. Si falla una actualización, el servidor puede utilizar la última descarga que todavía cubra horas futuras.
 
 ## Reproducir el entrenamiento en Kaggle
 
-1. Importa el notebook ejecutado con sus salidas guardadas. [Abrir `train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
+1. Importa el notebook de **E50 Final**, con las salidas de la corrida guardadas. [Abrir `train/submission_notebook.ipynb`](train/submission_notebook.ipynb).
 2. Adjunta los cuatro archivos oficiales de la competencia, selecciona **GPU T4 ×2** y ejecuta **Save & Run All**. El notebook fija las semillas, ajusta las combinaciones con bloques temporales y entrena los modelos finales con las **2 935 horas**. Los modelos comunes de E39 y E42 se entrenan una vez.
 3. En **Output** encontrarás `submission.csv` con **646 800 filas** y `modelo.pt`. La ejecución guardada tomó aproximadamente **10 h 58 min**. El notebook también acepta la ruta de los archivos oficiales mediante `AGROPACHA_DATA_DIR`. Open-Meteo se usa exclusivamente en el producto.
 
-La corrida final E39 + E42 al 50/50 con modelos base compartidos obtuvo **0.51150** en el leaderboard público de Kaggle. Esa corrida generó los pesos que usa la web. [Reporte del producto](REPORTE_PRODUCTO.md).
+El envío **Starter-Notebook - E50 Final** obtuvo **0.51150** en el leaderboard público de Kaggle. E50 Final combina E39 y E42 al 50/50 y generó los pesos que usa la web. [Reporte del producto](REPORTE_PRODUCTO.md).

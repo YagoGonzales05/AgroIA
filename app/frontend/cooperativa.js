@@ -3,7 +3,7 @@ import { communities } from './forecast.js';
 const byId = id => document.getElementById('coop-' + id);
 const outcomes = ['Detectada', 'Omitida', 'Falsa alarma', 'Sin evento'];
 const classes = ['hit', 'miss', 'false', 'quiet'];
-const models = ['AgroPacha', 'GFS'];
+const models = {AgroPacha: 'AgroPacha E50 Final', GFS: 'GFS'};
 const place = byId('place'), sector = byId('sector'), fold = byId('fold');
 for (const community of communities) place.add(new Option(community.name));
 place.value = 'Recuay';
@@ -29,7 +29,7 @@ function showCase(row) {
     'Falsa alarma': 'El modelo indicó frío bajo cero. WRF mantuvo ambas lecturas en cero grados o más.',
     'Sin evento': 'Las dos lecturas de WRF y del modelo se mantuvieron en cero grados o más.',
   };
-  card.replaceChildren(element('strong', row.Comunidad + ' · ' + row.Sector + ' · ' + day(row.Fecha) + ' · ' + row.Modelo),
+  card.replaceChildren(element('strong', row.Comunidad + ' · ' + row.Sector + ' · ' + day(row.Fecha) + ' · ' + models[row.Modelo]),
     element('p', explanation[row.Resultado] + ' Mínima WRF de ' + degrees(row.MinWRF) + ' a las ' + row.HoraWRF +
     '. Mínima prevista de ' + degrees(row.MinModelo) + ' a las ' + row.HoraModelo + ' (hora de Lima).'));
   card.hidden = false;
@@ -54,14 +54,14 @@ function render() {
   const head = matrix.createTHead().insertRow();
   for (const label of ['Modelo', 'Detectadas', 'Omitidas', 'Falsas alarmas', 'Sin evento']) head.append(element('th', label));
   const body = matrix.createTBody();
-  for (const model of models) {
+  for (const [model, name] of Object.entries(models)) {
     const line = body.insertRow();
-    line.append(element('th', model));
+    line.append(element('th', name));
     outcomes.forEach((outcome, i) => {
       const count = rows.filter(r => r.Modelo === model && r.Resultado === outcome).length;
       const button = element('button', count, classes[i]);
       button.type = 'button';
-      button.setAttribute('aria-label', model + ', ' + outcome + ', ' + count + ' madrugadas');
+      button.setAttribute('aria-label', name + ', ' + outcome + ', ' + count + ' madrugadas');
       button.setAttribute('aria-pressed', String(filter?.model === model && filter?.outcome === outcome));
       button.onclick = () => { filter = {model, outcome}; selected = null; render(); byId('selection').focus(); };
       line.insertCell().append(button);
@@ -70,17 +70,17 @@ function render() {
   byId('matrix').replaceChildren(matrix);
   const visible = filter ? rows.filter(r => r.Modelo === filter.model && r.Resultado === filter.outcome) : rows;
   byId('selection').tabIndex = -1;
-  byId('selection').textContent = (filter ? filter.model + ' · ' + filter.outcome : 'GFS y AgroPacha · Todos los resultados') + ' · ' + visible.length + ' registros';
+  byId('selection').textContent = (filter ? models[filter.model] + ' · ' + filter.outcome : 'GFS y AgroPacha E50 Final · Todos los resultados') + ' · ' + visible.length + ' registros';
   byId('clear').disabled = !filter;
   byId('empty').hidden = visible.length > 0;
   byId('case').hidden = !selected;
   byId('rows').replaceChildren(...visible.map(r => {
     const tr = document.createElement('tr');
     const open = element('button', day(r.Fecha) + ' ↗', 'coop-date');
-    open.setAttribute('aria-label', 'Ver caso del ' + day(r.Fecha) + ', ' + r.Modelo);
+    open.setAttribute('aria-label', 'Ver caso del ' + day(r.Fecha) + ', ' + models[r.Modelo]);
     open.onclick = () => showCase(r);
     tr.insertCell().append(open);
-    tr.insertCell().textContent = r.Modelo;
+    tr.insertCell().textContent = models[r.Modelo];
     tr.insertCell().append(element('span', r.Resultado, 'coop-label ' + classes[outcomes.indexOf(r.Resultado)]));
     for (const v of [r.MinWRF, r.MinModelo, r.MinModelo - r.MinWRF]) tr.insertCell().textContent = degrees(v);
     return tr;
