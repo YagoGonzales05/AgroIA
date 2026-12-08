@@ -23,11 +23,13 @@ AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km
 
 3. Coloca los archivos oficiales en `data/`. El pronóstico necesita `static.npz`. Análisis y el historial de parcelas también leen `train.npz` para comparar con WRF. [Datos oficiales de Kaggle](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data) · [Estructura de la carpeta](data/README.md).
 
-4. Inicia el servidor y abre la dirección local. La primera consulta de pronóstico necesita acceso a Open-Meteo y tiempo para ejecutar el ensamble. [Abrir AgroPacha](http://127.0.0.1:4173/).
+4. Inicia el servidor y abre la dirección local. [Abrir AgroPacha](http://127.0.0.1:4173/).
 
    ```powershell
    .\.venv\Scripts\python.exe app/frontend/serve.py
    ```
+
+   **Primera carga del pronóstico.** Mantén abierta la página y deja el servidor en ejecución mientras Atlas muestre «Cargando el pronóstico…». Cuando se necesita una actualización, AgroPacha descarga el GFS de Open-Meteo y calcula el pronóstico con E50 Final. En nuestra prueba, el cálculo completo tomó unos **2 min 40 s** en una RTX 4080 Laptop, después de la descarga. El tiempo depende del equipo y la conexión y puede ser mayor en CPU. Las consultas siguientes usan la caché y suelen cargar en segundos. Si aparece «El pronóstico no está disponible», comprueba la conexión y pulsa **Volver a intentar**.
 
 Para generar el mapa de heladas de las próximas 24 horas con los mismos pesos y la misma caché, ejecuta el ejemplo. El mapa queda en `app/salidas/alerta_heladas.png`.
 
