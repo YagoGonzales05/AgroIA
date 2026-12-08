@@ -2,7 +2,7 @@
 
 - **Integrantes** · Braulio Valdivia, Yago Gonzales y Boris Solano
 - **Producto** · AgroPacha, pronóstico regional para agricultura, montaña, turismo y gestión municipal en la Cordillera Blanca y su entorno en Áncash. Ejecución local con el servidor Python de la aplicación. Instrucciones en el [README](README.md).
-- **Video pitch** · Enlace pendiente
+- **Video pitch** · [Ver el video en Google Drive](https://drive.google.com/file/d/16YOYqtsbsQLvn8tb_gF2KzcF5fl9Fas_/view?usp=sharing)
 
 ---
 

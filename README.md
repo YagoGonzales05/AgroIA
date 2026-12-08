@@ -4,7 +4,7 @@ AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km
 
 **Integrantes** · Braulio Valdivia, Yago Gonzales y Boris Solano.
 
-**Video pitch** · Pendiente de publicación.
+**Video pitch** · [Ver el video en Google Drive](https://drive.google.com/file/d/16YOYqtsbsQLvn8tb_gF2KzcF5fl9Fas_/view?usp=sharing)
 
 **Producto** · Se ejecuta en local con el servidor Python de este repositorio.
 
