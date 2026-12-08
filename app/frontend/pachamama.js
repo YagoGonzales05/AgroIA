@@ -30,7 +30,7 @@ const sections = {
     question: ['¿Qué puedo sembrar en mi parcela?', '¿Chakrachaw imata tarpuy?'],
   },
   analytics: {
-    name: 'Analytics',
+    name: 'Análisis',
     tip: ['Elige un experimento y un bloque de validación. Compara su curva con WRF y abre Diagnóstico espacial para localizar el error.', 'Huk modeluta akray. WRFwan tupachiy, mapachaw maychaw pantanqanta rikanaykipaq.'],
     question: ['¿Qué es WRF?', '¿Imataq WRF?'],
   },
@@ -142,7 +142,7 @@ export function initPachaIA(getWeather) {
     if (/que (?:puedo hacer|estoy viendo|hago aqui)|como (?:se usa|uso esta)|imata rur/.test(words)) {
       reply = section.tip;
     } else if (/\bwrf\b/.test(words) && /que es|imataq|significa/.test(words)) {
-      reply = ['WRF es la simulación meteorológica regional que usamos como referencia. En Analytics puedes comparar su temperatura con la de cada modelo para la misma celda y hora.', 'WRFqa kay suyupa tiempunta rikatsikuq modelumi. Yupaykuna rakichaw huk modelukunawan tupachiy.'];
+      reply = ['WRF es la simulación meteorológica regional que usamos como referencia. En Análisis puedes comparar su temperatura con la de cada modelo para la misma celda y hora.', 'WRFqa kay suyupa tiempunta rikatsikuq modelumi. Yupaykuna rakichaw huk modelukunawan tupachiy.'];
     } else if (section === sections.cooperativa && /este balance|kay yupaykuna|cuantas madrugadas (?:aqui|hubo aqui)/.test(words)) {
       const field = key => document.getElementById('coop-' + key);
       reply = field('report').hidden ? section.tip : [

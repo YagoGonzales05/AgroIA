@@ -373,7 +373,7 @@ export function initAnalytics(place) {
       const response = await fetch('/api/analytics/catalog');
       if (!response.ok) throw new Error();
       catalog = await response.json(); loaded = true; dates(); await update();
-    } catch { byId('report-retry').hidden = false; set('analytics-status','Inicia el servidor del proyecto con los artefactos de validación para consultar Analytics.'); }
+    } catch { byId('report-retry').hidden = false; set('analytics-status','Inicia el servidor del proyecto con los artefactos de validación para consultar Análisis.'); }
   }
   const observer = new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting) { observer.disconnect(); load(); }

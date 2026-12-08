@@ -44,7 +44,7 @@
         <a href="#explorador">Atlas</a>
         <a href="#heladas">Heladas</a>
         <a href="#parcela">Mi parcela</a>
-        <a href="#analytics">Analytics</a>
+        <a href="#analytics">Análisis</a>
         <a href="#cooperativa">Cooperativa</a>
       </nav>
       <div class="header-tools"><select id="site-language" aria-label="Idioma de la página"><option value="es" lang="es">Español</option><option value="qu">Quechua de Áncash</option></select></div>
@@ -304,7 +304,7 @@
       </article>
     </section>
     <section class="shell module-section analytics-section" id="analytics" data-view="analytics" hidden aria-labelledby="analytics-title">
-      <div class="report-header"><div><p class="eyebrow">AGROPACHA · ANALYTICS</p><h2 id="analytics-title">Validación de modelos</h2><p>Validación histórica de la mezcla E39 + E42 frente a WRF. Cada bloque se predijo con modelos ajustados en fechas anteriores.</p></div><button type="button" id="report-export" disabled>Descargar métricas ↓</button></div>
+      <div class="report-header"><div><p class="eyebrow">AGROPACHA · ANÁLISIS</p><h2 id="analytics-title">Validación de modelos</h2><p>Validación histórica de la mezcla E39 + E42 frente a WRF. Cada bloque se predijo con modelos ajustados en fechas anteriores.</p></div><button type="button" id="report-export" disabled>Descargar métricas ↓</button></div>
       <div class="report-switch" role="group" aria-label="Vista del informe"><button type="button" data-report="overview" aria-pressed="true" aria-controls="report-overview">Rendimiento</button><button type="button" data-report="spatial" aria-pressed="false" aria-controls="report-spatial">Diagnóstico espacial</button></div>
       <div class="analytics-controls panel" id="analytics-controls"><label>Experimento<select id="analysis-model"><option value="agropacha">AgroPacha E39 + E42 (50/50)</option><option value="gfs">GFS interpolado</option></select></label><label>Bloque<select id="analysis-fold"><option value="junio">Junio de 2024</option><option value="mayo">Mayo de 2024</option></select></label><label>Variable<select id="analysis-variable"><option value="T">Temperatura</option><option value="RH">Humedad</option><option value="U">Viento U</option><option value="V">Viento V</option></select></label><label>Zona<select id="analysis-zone"><option value="all">Dominio completo</option><option value="north">Mitad norte</option><option value="south">Mitad sur</option></select></label><label>Elevación<select id="analysis-elevation"><option value="all">Todas</option><option value="low">Tercio inferior</option><option value="middle">Tercio medio</option><option value="high">Tercio superior</option></select></label></div>
       <div class="report-status"><p id="analytics-status" role="status"></p><button id="report-retry" type="button" hidden>Reintentar</button></div>
@@ -382,7 +382,7 @@
           <div class="model-disclosures">
             <details><summary>Territorio y variables</summary><p>La grilla cubre la Cordillera Blanca y el Callejón de Huaylas. Estima temperatura y humedad a 2 m del suelo y las dos componentes del viento a 10 m.</p></details>
             <details><summary>Cómo se entrena</summary><p>Entrenamos AgroPacha con 2 935 horas de GFS y WRF. Para cada hora, el ensamble combina nueve tiempos de GFS entre seis horas antes y seis horas después, el contexto de los últimos días y el relieve. El pronóstico final promedia las ramas E39 y E42.</p></details>
-            <details><summary>Cómo se evalúa</summary><p>Comparamos las predicciones con simulaciones regionales WRF en bloques temporales separados del entrenamiento. En Analytics puedes explorar los resultados de mayo y junio de 2024.</p></details>
+            <details><summary>Cómo se evalúa</summary><p>Comparamos las predicciones con simulaciones regionales WRF en bloques temporales separados del entrenamiento. En Análisis puedes explorar los resultados de mayo y junio de 2024.</p></details>
           </div>
         </div>
         <figure class="model-figure">

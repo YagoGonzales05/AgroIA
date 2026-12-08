@@ -1,6 +1,6 @@
 # AgroPacha · Pronóstico por parcela y ruta en la Cordillera Blanca
 
-AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km** de temperatura, humedad relativa y viento. Un agricultor puede guardar parcelas y consultar horas de posible helada. Un guía puede comparar horas de salida en una ruta. Un municipio puede identificar distritos con mayor exposición al frío. Analytics permite explorar errores históricos frente a WRF por hora, zona y elevación.
+AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km** de temperatura, humedad relativa y viento. Un agricultor puede guardar parcelas y consultar horas de posible helada. Un guía puede comparar horas de salida en una ruta. Un municipio puede identificar distritos con mayor exposición al frío. Análisis permite explorar errores históricos frente a WRF por hora, zona y elevación.
 
 **Integrantes** · Braulio Valdivia, Yago Gonzales y Boris Solano.
 
@@ -21,7 +21,7 @@ AgroPacha convierte el pronóstico horario del GFS en mapas regionales de **3 km
 
 2. Descarga los pesos de **401,23 MB** y guarda el archivo como `models/modelo.pt`. El programa verifica su SHA-256 antes de cargarlo. [Descargar modelo de Google Drive](https://drive.google.com/file/d/1Oa-JgwITadUToMymCf5voXQYFVRflGz0/view?usp=sharing) · [Guía de pesos y huella digital](models/README.md).
 
-3. Coloca los archivos oficiales en `data/`. El pronóstico necesita `static.npz`. Analytics y el historial de parcelas también leen `train.npz` para comparar con WRF. [Datos oficiales de Kaggle](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data) · [Estructura de la carpeta](data/README.md).
+3. Coloca los archivos oficiales en `data/`. El pronóstico necesita `static.npz`. Análisis y el historial de parcelas también leen `train.npz` para comparar con WRF. [Datos oficiales de Kaggle](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data) · [Estructura de la carpeta](data/README.md).
 
 4. Inicia el servidor y abre la dirección local. La primera consulta de pronóstico necesita acceso a Open-Meteo y tiempo para ejecutar el ensamble. [Abrir AgroPacha](http://127.0.0.1:4173/).
 
